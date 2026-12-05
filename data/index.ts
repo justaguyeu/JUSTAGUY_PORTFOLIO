@@ -18,9 +18,9 @@ export const gridItems = [
   // },
   {
     id: 2,
-    title: "I'm very flexible with time zone communications thus working with me won't be a stuck",
+    title: "I'm very flexible with time zone communications thus you won't get stuck working with me",
     description: "",
-    className: "lg:col-span-3 md:col-span-6 md:row-span-4 lg:min-h-[60vh]",
+    className: "min-h-[31rem] md:min-h-[28rem] lg:col-span-3 md:col-span-6 md:row-span-4 lg:min-h-[60vh]",
     imgClassName: "",
     titleClassName: "justify-start md:max-w-full max-w-60 text-center",
     img: "",
@@ -59,7 +59,7 @@ export const gridItems = [
   // },
   {
     id: 6,
-    title: "If your a Backend Developer let's work together?",
+    title: "If you're a Backend Developer let's work together?",
     description: "",
     className: "lg:col-span-2 md:col-span-3 md:row-span-1 lg:min-h-[60vh]",
     imgClassName: "",
@@ -181,7 +181,7 @@ export const workExperience = [
   {
     id: 1,
     title: "Frontend Developer",
-    desc: "Best in development of webistes and web-based platforms using React.js, enhancing interactivity.",
+    desc: "Best in development of websites and web-based platforms using React.js, enhancing interactivity.",
     className: "md:col-span-2",
     thumbnail: "/exp1.svg",
   },
@@ -202,7 +202,7 @@ export const workExperience = [
   {
     id: 4,
     title: "Computer Specialist",
-    desc: "Both Computer maintaince and Repair of all type in the world.",
+    desc: "Both Computer maintenance and Repair of all type in the world.",
     className: "md:col-span-2",
     thumbnail: "/exp4.svg",
   },
