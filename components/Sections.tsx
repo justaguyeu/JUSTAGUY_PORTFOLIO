@@ -1,4 +1,7 @@
+"use client";
+
 import { ReactNode, useState } from "react";
+import Link from "next/link";
 import { motion, useScroll } from "framer-motion";
 
 import { companies, projects, socialMedia, testimonials, workExperience } from "@/data";
@@ -70,14 +73,16 @@ export const Faq = () => (
   </section>
 );
 
-export const Work = () => (
-  <section id="work" className={`${wrap} py-24`}>
-    <Reveal>
-      <h2 className={title}>Selected work</h2>
-      <p className={lead}>Websites for an IT company, two clothing brands and a foundation. Select any project to visit the live site.</p>
-    </Reveal>
+export const Work = ({ limit }: { limit?: number }) => (
+  <section className={`${wrap} ${limit ? "py-24" : "pb-24"}`}>
+    {limit && (
+      <Reveal>
+        <h2 className={title}>Selected work</h2>
+        <p className={lead}>Websites for an IT company, two clothing brands and a foundation. Select any project to visit the live site.</p>
+      </Reveal>
+    )}
     <div className="mt-12 grid gap-x-8 gap-y-14 md:grid-cols-2">
-      {projects.map((p, i) => (
+      {projects.slice(0, limit).map((p, i) => (
         <Reveal key={p.id} delay={(i % 2) * 0.15}>
         <a href={p.link} target="_blank" rel="noopener noreferrer" className="group block">
           <div className="flex aspect-[4/3] items-end justify-center overflow-hidden rounded-2xl border border-[var(--line)] bg-[var(--fg)] px-6 pt-6">
@@ -89,6 +94,13 @@ export const Work = () => (
         </Reveal>
       ))}
     </div>
+    {limit && (
+      <div className="mt-14 text-center">
+        <Link href="/work" className={`${button} border border-[var(--fg)] hover:bg-[var(--fg)] hover:text-[var(--bg)]`}>
+          Load more
+        </Link>
+      </div>
+    )}
   </section>
 );
 
@@ -98,10 +110,6 @@ export const About = () => (
       <Reveal>
         <h2 className={title}>What I do</h2>
         <p className="mt-6 max-w-md text-lg leading-relaxed">
-          I&apos;m Always, a designer and frontend developer based in Tanzania. I design clear
-          interfaces and build responsive websites and apps that turn ideas into working products.
-        </p>
-        <p className="mt-4 max-w-md text-lg leading-relaxed">
           I&apos;m flexible across time zones. If you&apos;re a backend developer, let&apos;s work together.
         </p>
         <p className="mt-4 max-w-md text-lg leading-relaxed">
@@ -175,6 +183,12 @@ export const Testimonials = () => (
   </section>
 );
 
+const next = [
+  ["Tell me about it", "Share your idea, who it's for and what you want it to do."],
+  ["We plan together", "We agree on the goals, features and content before any building starts."],
+  ["You follow along", "I keep you updated from the first sketches to the finished product."],
+];
+
 export const Contact = () => {
   const [copied, setCopied] = useState(false);
   const copy = async () => {
@@ -187,31 +201,52 @@ export const Contact = () => {
   };
 
   return (
-    <footer id="contact" className="py-24">
-      <div className={wrap}>
-        <h2 className={`${title} max-w-3xl`}>Have an idea? Let&apos;s build it.</h2>
-        <a href={`mailto:${EMAIL}`} className="mt-10 block break-all text-2xl font-medium underline underline-offset-8 sm:text-4xl">
-          {EMAIL}
+    <section className={`${wrap} py-16`}>
+      <a href={`mailto:${EMAIL}`} className="block break-all text-2xl font-medium underline underline-offset-8 sm:text-4xl">
+        {EMAIL}
+      </a>
+      <div className="mt-10 flex flex-wrap gap-3">
+        <button onClick={copy} className={`${button} bg-[var(--fg)] text-[var(--bg)] hover:opacity-80`}>
+          {copied ? "Email copied" : "Copy email"}
+        </button>
+        <a href="https://wa.me/255734705036" target="_blank" rel="noopener noreferrer" className={`${button} border border-[var(--fg)] hover:bg-[var(--fg)] hover:text-[var(--bg)]`}>
+          Message on WhatsApp
         </a>
-        <div className="mt-10 flex flex-wrap gap-3">
-          <button onClick={copy} className={`${button} bg-[var(--fg)] text-[var(--bg)] hover:opacity-80`}>
-            {copied ? "Email copied" : "Copy email"}
-          </button>
-          <a href="https://wa.me/255734705036" target="_blank" rel="noopener noreferrer" className={`${button} border border-[var(--fg)] hover:bg-[var(--fg)] hover:text-[var(--bg)]`}>
-            Message on WhatsApp
-          </a>
-        </div>
-        <div className="mt-20 flex flex-wrap items-center justify-between gap-6 border-t border-[var(--line)] pt-8">
-          <p className="text-[var(--muted)]">© 2026 JustAGuy</p>
-          <div className="flex gap-3">
-            {socialMedia.map((s) => (
-              <a key={s.id} href={s.link} target="_blank" rel="noopener noreferrer" aria-label={s.link.includes("github") ? "GitHub" : "Instagram"} className="grid h-11 w-11 place-items-center rounded-full border border-[var(--line)] hover:border-[var(--fg)]">
-                <img src={s.img} alt="" width={20} height={20} className="brightness-0 dark:invert" />
-              </a>
-            ))}
-          </div>
-        </div>
       </div>
-    </footer>
+      <h2 className="mt-24 text-3xl font-bold sm:text-4xl">What happens next</h2>
+      <ol className="mt-10 grid gap-10 md:grid-cols-3">
+        {next.map(([name, text], i) => (
+          <li key={name} className="border-t-4 border-[var(--fg)] pt-5">
+            <h3 className="text-xl font-bold">{i + 1}. {name}</h3>
+            <p className="mt-3 leading-relaxed text-[var(--muted)]">{text}</p>
+          </li>
+        ))}
+      </ol>
+    </section>
   );
 };
+
+export const Footer = ({ cta = true }: { cta?: boolean }) => (
+  <footer className="border-t border-[var(--line)] py-16">
+    <div className={wrap}>
+      {cta && (
+        <div className="mb-16">
+          <h2 className={`${title} max-w-3xl`}>Have an idea? Let&apos;s build it.</h2>
+          <Link href="/contact" className={`${button} mt-8 bg-[var(--fg)] text-[var(--bg)] hover:opacity-80`}>
+            Get in touch
+          </Link>
+        </div>
+      )}
+      <div className="flex flex-wrap items-center justify-between gap-6">
+        <p className="text-[var(--muted)]">© 2026 JustAGuy</p>
+        <div className="flex gap-3">
+          {socialMedia.map((s) => (
+            <a key={s.id} href={s.link} target="_blank" rel="noopener noreferrer" aria-label={s.link.includes("github") ? "GitHub" : "Instagram"} className="grid h-11 w-11 place-items-center rounded-full border border-[var(--line)] hover:border-[var(--fg)]">
+              <img src={s.img} alt="" width={20} height={20} className="brightness-0 dark:invert" />
+            </a>
+          ))}
+        </div>
+      </div>
+    </div>
+  </footer>
+);

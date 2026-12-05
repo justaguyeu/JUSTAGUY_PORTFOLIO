@@ -1,3 +1,5 @@
+'use client';
+
 import * as THREE from 'three';
 import { useEffect, useRef, useState } from 'react';
 import { Canvas, extend, useThree, useFrame } from '@react-three/fiber';
@@ -5,7 +7,8 @@ import { useGLTF, useTexture, Environment, Lightformer } from '@react-three/drei
 import { BallCollider, CuboidCollider, Physics, RigidBody, useRopeJoint, useSphericalJoint } from '@react-three/rapier';
 import { MeshLineGeometry, MeshLineMaterial } from 'meshline';
 import { motion } from 'framer-motion';
-import ThemeToggle from './ThemeToggle';
+import Link from 'next/link';
+import Nav from './Nav';
 
 // Extend Canvas with MeshLineGeometry and MeshLineMaterial
 extend({ MeshLineGeometry, MeshLineMaterial });
@@ -17,15 +20,7 @@ const Hero = () => {
   return (
     <header className="relative flex min-h-[100svh] flex-col overflow-hidden bg-[var(--bg)]">
       <div aria-hidden className="absolute right-0 top-0 h-[60svh] w-full bg-[radial-gradient(closest-side,var(--glow),transparent)] lg:h-full lg:w-1/2" />
-      <nav className="relative z-10 mx-auto flex w-full max-w-6xl items-center justify-between gap-3 px-5 py-6 sm:px-8">
-        <a href="#" className="text-lg font-bold">JustAGuy</a>
-        <div className="flex items-center gap-3 text-sm font-medium sm:gap-6 sm:text-base">
-          <a href="#work" className="hover:underline">Work</a>
-          <a href="#about" className="hover:underline">About</a>
-          <a href="#contact" className="hover:underline">Contact</a>
-          <ThemeToggle />
-        </div>
-      </nav>
+      <Nav />
 
       {/* The ID card: drag it around */}
       <div className="h-[52svh] w-full lg:absolute lg:bottom-0 lg:right-0 lg:top-20 lg:h-auto lg:w-1/2">
@@ -65,9 +60,9 @@ const Hero = () => {
           <p className="mt-4 max-w-md text-lg sm:text-xl">
             I&apos;m Always, a designer and frontend developer in Tanzania. I turn rough ideas into websites and apps that look sharp and are easy to use.
           </p>
-          <a href="#work" className="pointer-events-auto mt-7 inline-block rounded-full bg-[var(--fg)] px-6 py-3 font-medium text-[var(--bg)] transition-transform hover:scale-105">
+          <Link href="/work" className="pointer-events-auto mt-7 inline-block rounded-full bg-[var(--fg)] px-6 py-3 font-medium text-[var(--bg)] transition-transform hover:scale-105">
             See my work
-          </a>
+          </Link>
         </div>
       </div>
     </header>
