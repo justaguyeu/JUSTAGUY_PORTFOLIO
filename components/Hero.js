@@ -1,7 +1,3 @@
-import { FaArrowDownLong } from "react-icons/fa6";
-import MagicButton from "./MagicButton";
-import { Spotlight } from "./ui/Spotlight";
-import { TextGenerateEffect } from "./ui/TextGenerateEffect";
 import * as THREE from 'three';
 import { useEffect, useRef, useState } from 'react';
 import { Canvas, extend, useThree, useFrame } from '@react-three/fiber';
@@ -17,61 +13,46 @@ useTexture.preload('/band2.jpg');
 
 const Hero = () => {
   return (
-    <div className="">
-      <div>
-        <Spotlight className="-top-90 -left-10 md:-left-32 md:-top-20 h-screen" fill="white" />
-        <Spotlight className="h-[1000vh] w-[50vw] top-10 left-full" fill="purple" />
-        <Spotlight className="left-80 top-28 h-[80vh] w-[50vw]" fill="blue" />
-      </div>
-      <div className="h-screen dark:bg-black bg-white dark:bg-grid-white/[0.03] bg-grid-black-100/[0.2] absolute top-0 left-0 flex items-center justify-center">
-        <div className="absolute pointer-events-none inset-0 flex items-center justify-center dark:bg-black bg-white [mask-image:radial-gradient(ellipse_at_center,transparent_20%,black)]" />
-      </div>
-      <style>{`
-        .canvas-container {
-          position: relative;
-          width: 3000px;
-          height: 800px;
-        }
-        canvas {
-          position: absolute;
-          top: 0;
-          left: 0;
-          width: 100%;
-          height: 100%;
-        }
-      `}</style>
-      <div className="flex flex-row items-center justify-center z-10">
-        <div className="canvas-container">
-          <Canvas camera={{ position: [0, 0, 13], fov: 25 }} style={{ background: 'transparent' }}>
-            <ambientLight intensity={Math.PI} />
-            <Physics interpolate gravity={[0, -40, 0]} timeStep={1 / 60}>
-              <Band />
-            </Physics>
-            <Environment background blur={0.75}>
-              <color attach="background" args={['black']} />
-              <Lightformer intensity={2} color="white" position={[0, -1, 5]} rotation={[0, 0, Math.PI / 3]} scale={[100, 0.1, 1]} />
-              <Lightformer intensity={3} color="white" position={[-1, -1, 1]} rotation={[0, 0, Math.PI / 3]} scale={[100, 0.1, 1]} />
-              <Lightformer intensity={3} color="white" position={[1, 1, 1]} rotation={[0, 0, Math.PI / 3]} scale={[100, 0.1, 1]} />
-              <Lightformer intensity={10} color="white" position={[-10, 0, 14]} rotation={[0, Math.PI / 2, Math.PI / 3]} scale={[100, 10, 1]} />
-            </Environment>
-          </Canvas>
+    <header className="relative flex min-h-[100svh] flex-col overflow-hidden bg-[var(--cobalt)] text-white">
+      <nav className="relative z-10 mx-auto flex w-full max-w-6xl items-center justify-between px-5 py-6 sm:px-8">
+        <a href="#" className="text-lg font-bold">JustAGuy</a>
+        <div className="flex gap-6 font-medium">
+          <a href="#work" className="hover:underline">Work</a>
+          <a href="#about" className="hover:underline">About</a>
+          <a href="#contact" className="hover:underline">Contact</a>
         </div>
-        <a href="#main">
-          <MagicButton title="Holla" icon={<FaArrowDownLong />} position="right" />
-        </a>
+      </nav>
+
+      {/* The ID card: drag it around */}
+      <div className="h-[52svh] w-full lg:absolute lg:inset-y-0 lg:right-0 lg:h-full lg:w-1/2">
+        <Canvas camera={{ position: [0, 0, 13], fov: 25 }} style={{ touchAction: 'pan-y' }}>
+          <ambientLight intensity={Math.PI} />
+          <Physics interpolate gravity={[0, -40, 0]} timeStep={1 / 60}>
+            <Band />
+          </Physics>
+          <Environment blur={0.75}>
+            <Lightformer intensity={2} color="white" position={[0, -1, 5]} rotation={[0, 0, Math.PI / 3]} scale={[100, 0.1, 1]} />
+            <Lightformer intensity={3} color="white" position={[-1, -1, 1]} rotation={[0, 0, Math.PI / 3]} scale={[100, 0.1, 1]} />
+            <Lightformer intensity={3} color="white" position={[1, 1, 1]} rotation={[0, 0, Math.PI / 3]} scale={[100, 0.1, 1]} />
+            <Lightformer intensity={10} color="white" position={[-10, 0, 14]} rotation={[0, Math.PI / 2, Math.PI / 3]} scale={[100, 10, 1]} />
+          </Environment>
+        </Canvas>
       </div>
-      <div className="flex justify-center my-10 z-10" id="main">
-        <div className="max-w-[89vw] md:max-w-2xl lg:max-w-[60vw] flex flex-col items-center justify-center">
-          <p className="uppercase tracking-widest text-xs text-center text-blue-100 max-w-80">
-            JustAGuy
+
+      <div className="pointer-events-none relative mx-auto flex w-full max-w-6xl flex-1 flex-col justify-end px-5 pb-10 sm:px-8 lg:pb-16">
+        <div className="lg:w-1/2">
+          <h1 className="text-[clamp(3.5rem,11vw,8.5rem)] font-bold leading-[0.85] tracking-tighter">
+            just<br />a guy<span className="sr-only">: Always, designer and frontend developer</span>
+          </h1>
+          <p className="mt-6 max-w-md text-lg sm:text-xl">
+            I&apos;m Always. I design and build websites and apps from Tanzania.
           </p>
-          <TextGenerateEffect words="Walk into the Future, Travel with the Present" className="text-center text-[40px] md:text-5xl lg:text-6xl" />
-          <p className="text-center md:tracking-wider mb-4 text-sm md:text-lg lg:text-1xl">
-            Holla! I&apos;m Always, a passionate Designer and Frontend Developer based in Tanzania. With a keen eye for detail and a love for creative problem-solving, I specialize in crafting beautiful and functional digital experiences. Whether it&apos;s designing pixel-perfect interfaces or coding responsive websites and applications, I thrive on turning ideas into reality. My goal is to create visually appealing designs that seamlessly integrate with robust and user-friendly frontend solutions. Let&apos;s create something amazing together!.
-          </p>
+          <a href="#work" className="pointer-events-auto mt-7 inline-block rounded-full bg-[var(--sun)] px-6 py-3 font-medium text-[var(--ink)] hover:bg-white">
+            See my work
+          </a>
         </div>
       </div>
-    </div>
+    </header>
   );
 };
 
@@ -159,7 +140,7 @@ function Band({ maxSpeed = 50, minSpeed = 10 }) {
           </group>
         </RigidBody>
       </group>
-      <mesh ref={band}>
+      <mesh ref={band} frustumCulled={false}>
         <meshLineGeometry />
         <meshLineMaterial color="white" depthTest={false} resolution={[width, height]} useMap map={texture} repeat={[-3, 1]} lineWidth={1} />
       </mesh>
