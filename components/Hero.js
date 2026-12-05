@@ -12,7 +12,7 @@ import { MeshLineGeometry, MeshLineMaterial } from 'meshline';
 // Extend Canvas with MeshLineGeometry and MeshLineMaterial
 extend({ MeshLineGeometry, MeshLineMaterial });
 
-useGLTF.preload('/YOU.glb');
+useGLTF.preload('/you.glb');
 useTexture.preload('/band2.jpg');
 
 const Hero = () => {
