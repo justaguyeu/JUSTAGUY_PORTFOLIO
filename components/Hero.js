@@ -4,6 +4,8 @@ import { Canvas, extend, useThree, useFrame } from '@react-three/fiber';
 import { useGLTF, useTexture, Environment, Lightformer } from '@react-three/drei';
 import { BallCollider, CuboidCollider, Physics, RigidBody, useRopeJoint, useSphericalJoint } from '@react-three/rapier';
 import { MeshLineGeometry, MeshLineMaterial } from 'meshline';
+import { motion } from 'framer-motion';
+import ThemeToggle from './ThemeToggle';
 
 // Extend Canvas with MeshLineGeometry and MeshLineMaterial
 extend({ MeshLineGeometry, MeshLineMaterial });
@@ -13,18 +15,20 @@ useTexture.preload('/band2.jpg');
 
 const Hero = () => {
   return (
-    <header className="relative flex min-h-[100svh] flex-col overflow-hidden bg-[var(--cobalt)] text-white">
-      <nav className="relative z-10 mx-auto flex w-full max-w-6xl items-center justify-between px-5 py-6 sm:px-8">
+    <header className="relative flex min-h-[100svh] flex-col overflow-hidden bg-[var(--bg)]">
+      <div aria-hidden className="absolute right-0 top-0 h-[60svh] w-full bg-[radial-gradient(closest-side,var(--glow),transparent)] lg:h-full lg:w-1/2" />
+      <nav className="relative z-10 mx-auto flex w-full max-w-6xl items-center justify-between gap-3 px-5 py-6 sm:px-8">
         <a href="#" className="text-lg font-bold">JustAGuy</a>
-        <div className="flex gap-6 font-medium">
+        <div className="flex items-center gap-3 text-sm font-medium sm:gap-6 sm:text-base">
           <a href="#work" className="hover:underline">Work</a>
           <a href="#about" className="hover:underline">About</a>
           <a href="#contact" className="hover:underline">Contact</a>
+          <ThemeToggle />
         </div>
       </nav>
 
       {/* The ID card: drag it around */}
-      <div className="h-[52svh] w-full lg:absolute lg:inset-y-0 lg:right-0 lg:h-full lg:w-1/2">
+      <div className="h-[52svh] w-full lg:absolute lg:bottom-0 lg:right-0 lg:top-20 lg:h-auto lg:w-1/2">
         <Canvas camera={{ position: [0, 0, 13], fov: 25 }} style={{ touchAction: 'pan-y' }}>
           <ambientLight intensity={Math.PI} />
           <Physics interpolate gravity={[0, -40, 0]} timeStep={1 / 60}>
@@ -41,13 +45,27 @@ const Hero = () => {
 
       <div className="pointer-events-none relative mx-auto flex w-full max-w-6xl flex-1 flex-col justify-end px-5 pb-10 sm:px-8 lg:pb-16">
         <div className="lg:w-1/2">
-          <h1 className="text-[clamp(3.5rem,11vw,8.5rem)] font-bold leading-[0.85] tracking-tighter">
-            just<br />a guy<span className="sr-only">: Always, designer and frontend developer</span>
+          <h1 aria-label="just a guy" className="text-[clamp(3.5rem,11vw,8.5rem)] font-bold leading-[0.85] tracking-tighter">
+            {['just', 'a guy'].map((word, w) => (
+              <span key={word} aria-hidden className="block overflow-hidden pb-[0.12em]">
+                {[...word].map((letter, i) => (
+                  <motion.span
+                    key={i}
+                    className="inline-block whitespace-pre"
+                    initial={{ y: '110%' }}
+                    animate={{ y: 0 }}
+                    transition={{ delay: 0.2 + w * 0.25 + i * 0.05, duration: 0.7, ease: [0.2, 0.8, 0.2, 1] }}
+                  >
+                    {letter}
+                  </motion.span>
+                ))}
+              </span>
+            ))}
           </h1>
-          <p className="mt-6 max-w-md text-lg sm:text-xl">
-            I&apos;m Always. I design and build websites and apps from Tanzania.
+          <p className="mt-4 max-w-md text-lg sm:text-xl">
+            I&apos;m Always, a designer and frontend developer in Tanzania. I turn rough ideas into websites and apps that look sharp and are easy to use.
           </p>
-          <a href="#work" className="pointer-events-auto mt-7 inline-block rounded-full bg-[var(--sun)] px-6 py-3 font-medium text-[var(--ink)] hover:bg-white">
+          <a href="#work" className="pointer-events-auto mt-7 inline-block rounded-full bg-[var(--fg)] px-6 py-3 font-medium text-[var(--bg)] transition-transform hover:scale-105">
             See my work
           </a>
         </div>

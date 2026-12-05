@@ -1,17 +1,23 @@
 "use client";
 
+import { MotionConfig } from "framer-motion";
+
 import Hero from "@/components/Hero";
-import { About, Contact, Process, Testimonials, Work } from "@/components/Sections";
+import { About, Contact, Faq, Process, Skills, Testimonials, Work } from "@/components/Sections";
 
 export default function Home() {
   return (
-    <main className="overflow-x-clip">
+    <MotionConfig reducedMotion="user">
+      <main className="overflow-x-clip">
       <Hero />
+        <Skills />
       <Work />
       <About />
       <Process />
       <Testimonials />
-      <Contact />
+      <Faq />
+        <Contact />
     </main>
+    </MotionConfig>
   );
 }

@@ -73,7 +73,7 @@ export const projects = [
   {
     id: 1,
     title: "Telesoft ",
-    des: "Explore the wonders of an IT company dealing with every single detailed Enviromental work based with telecomunication and Computer Systems",
+    des: "Website for an IT company working in telecommunications, computer systems and environmental work.",
     img: "/p1.svg",
     iconLists: ["/p11.svg"],
     link: "https://telesoft.netlify.app",
@@ -82,7 +82,7 @@ export const projects = [
   {
     id: 2,
     title: "Nabs",
-    des: "Simplify well clothing brand website based in Dar-es-salaam Tanzania",
+    des: "A simple, clean website for a clothing brand based in Dar es Salaam, Tanzania.",
     img: "/p2.svg",
     iconLists: ["/p21.svg"],
     link: "https://nabsworld.netlify.app",
@@ -90,7 +90,7 @@ export const projects = [
   {
     id: 3,
     title: "Hinatas Foundation",
-    des: "A REAL Software-as-a-Service web Application that support all Donation that would help people who are in need",
+    des: "A web application that supports donations for people in need.",
     img: "/p3.svg",
     iconLists: ["/p31.svg"],
     link: "https://hinatasfoundation.netlify.app",
@@ -98,7 +98,7 @@ export const projects = [
   {
     id: 4,
     title: "Lavish Closet",
-    des: "Motioned Website based on selling of pure UK fashioned clothes",
+    des: "An animated website for a shop selling UK fashion clothing.",
     img: "/p4.svg",
     iconLists: ["/p41.svg"],
     link: "https://lavishcloset.netlify.app",

@@ -3,10 +3,19 @@
 @tailwind utilities;
 
 :root {
-  --cobalt: #2433d6;
-  --ink: #0b0d1a;
-  --mist: #eef0f7;
-  --sun: #ffd23f;
+  --bg: #fff;
+  --fg: #000;
+  --muted: #555;
+  --line: #d4d4d4;
+  --glow: #e8e8e8;
+}
+
+.dark {
+  --bg: #000;
+  --fg: #fff;
+  --muted: #ababab;
+  --line: #2e2e2e;
+  --glow: #8a8a8a;
 }
 
 html {
@@ -14,18 +23,48 @@ html {
 }
 
 body {
-  background: var(--mist);
-  color: var(--ink);
+  background: var(--bg);
+  color: var(--fg);
   font-family: "Space Grotesk Variable", system-ui, sans-serif;
+  transition: background-color 0.3s, color 0.3s;
+}
+
+::selection {
+  background: var(--fg);
+  color: var(--bg);
 }
 
 :focus-visible {
-  outline: 3px solid var(--sun);
+  outline: 3px solid currentColor;
   outline-offset: 3px;
+}
+
+.marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee 30s linear infinite;
+}
+
+.marquee:hover {
+  animation-play-state: paused;
+}
+
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+  .marquee {
+    animation: none;
+    width: auto;
+    flex-wrap: wrap;
+  }
+  .marquee > [aria-hidden] {
+    display: none;
   }
 }

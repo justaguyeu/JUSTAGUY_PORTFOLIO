@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 
 import "@fontsource-variable/space-grotesk";
 import "./globals.css";
+import { ThemeProvider } from "./provider";
 
 export const metadata: Metadata = {
   title: "JustAGuy, designer and frontend developer in Tanzania",
@@ -14,11 +15,15 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
       <head>
         <link rel="icon" href="/jsm-logo.png" sizes="any" />
       </head>
-      <body>{children}</body>
+      <body>
+        <ThemeProvider attribute="class" defaultTheme="system" enableSystem disableTransitionOnChange>
+          {children}
+        </ThemeProvider>
+      </body>
     </html>
   );
 }
