@@ -183,49 +183,6 @@ export const Testimonials = () => (
   </section>
 );
 
-const next = [
-  ["Tell me about it", "Share your idea, who it's for and what you want it to do."],
-  ["We plan together", "We agree on the goals, features and content before any building starts."],
-  ["You follow along", "I keep you updated from the first sketches to the finished product."],
-];
-
-export const Contact = () => {
-  const [copied, setCopied] = useState(false);
-  const copy = async () => {
-    try {
-      await navigator.clipboard.writeText(EMAIL);
-      setCopied(true);
-    } catch {
-      window.location.href = `mailto:${EMAIL}`;
-    }
-  };
-
-  return (
-    <section className={`${wrap} py-16`}>
-      <a href={`mailto:${EMAIL}`} className="block break-all text-2xl font-medium underline underline-offset-8 sm:text-4xl">
-        {EMAIL}
-      </a>
-      <div className="mt-10 flex flex-wrap gap-3">
-        <button onClick={copy} className={`${button} bg-[var(--fg)] text-[var(--bg)] hover:opacity-80`}>
-          {copied ? "Email copied" : "Copy email"}
-        </button>
-        <a href="https://wa.me/255734705036" target="_blank" rel="noopener noreferrer" className={`${button} border border-[var(--fg)] hover:bg-[var(--fg)] hover:text-[var(--bg)]`}>
-          Message on WhatsApp
-        </a>
-      </div>
-      <h2 className="mt-24 text-3xl font-bold sm:text-4xl">What happens next</h2>
-      <ol className="mt-10 grid gap-10 md:grid-cols-3">
-        {next.map(([name, text], i) => (
-          <li key={name} className="border-t-4 border-[var(--fg)] pt-5">
-            <h3 className="text-xl font-bold">{i + 1}. {name}</h3>
-            <p className="mt-3 leading-relaxed text-[var(--muted)]">{text}</p>
-          </li>
-        ))}
-      </ol>
-    </section>
-  );
-};
-
 export const Footer = ({ cta = true }: { cta?: boolean }) => (
   <footer className="border-t border-[var(--line)] py-16">
     <div className={wrap}>
