@@ -18,7 +18,7 @@ useTexture.preload('/band2.jpg');
 
 const Hero = () => {
   return (
-    <header className="relative flex min-h-[100svh] flex-col overflow-hidden bg-[var(--bg)]">
+    <header className="relative flex min-h-[100svh] flex-col overflow-hidden">
       <div aria-hidden className="absolute right-0 top-0 h-[60svh] w-full bg-[radial-gradient(closest-side,var(--glow),transparent)] lg:h-full lg:w-1/2" />
       <Nav />
 

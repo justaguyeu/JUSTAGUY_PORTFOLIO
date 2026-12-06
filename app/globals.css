@@ -8,6 +8,8 @@
   --muted: #555;
   --line: #d4d4d4;
   --glow: #e8e8e8;
+  --accent: var(--fg);
+  --page: var(--bg);
 }
 
 .dark {
@@ -23,7 +25,8 @@ html {
 }
 
 body {
-  background: var(--bg);
+  background: var(--page);
+  background-attachment: fixed;
   color: var(--fg);
   font-family: "Space Grotesk Variable", system-ui, sans-serif;
   transition: background-color 0.3s, color 0.3s;
@@ -67,4 +70,67 @@ body {
   .marquee > [aria-hidden] {
     display: none;
   }
+}
+
+/* Colour mode: white page, black text, Sky Sports blue accents. Works with light and dark. */
+html.color {
+  --bg: #ffffff;
+  --fg: #0a0d14;
+  --muted: #3d4f73;
+  --line: #d6e2f7;
+  --glow: #c9dcff;
+  --accent: #0a4fd6;
+  --page: #ffffff;
+}
+
+html.color.dark {
+  --bg: #071a3d;
+  --fg: #f4f8ff;
+  --muted: #a9bde3;
+  --line: #1f3d78;
+  --glow: #1d4fb8;
+  --accent: #3f86ff;
+  --page: #051431;
+}
+
+html.color ::selection {
+  background: var(--accent);
+  color: #fff;
+}
+
+/* Solid black blocks and buttons turn Sky blue. */
+html.color .bg-\[var\(--fg\)\] {
+  background-color: var(--accent);
+  color: #fff;
+}
+html.color .text-\[var\(--bg\)\] {
+  color: #fff;
+}
+html.color .border-\[var\(--fg\)\] {
+  border-color: var(--accent);
+}
+html.color a:hover,
+html.color .hover\:underline:hover {
+  color: var(--accent);
+}
+
+html.color .rounded-2xl,
+html.color .rounded-3xl {
+  box-shadow: 0 10px 30px -14px rgba(10, 79, 214, 0.3);
+}
+
+/* Project logos: one colour in light/dark, real colours in colour mode. */
+.logo-mono {
+  filter: brightness(0);
+}
+.dark .logo-mono {
+  filter: brightness(0) invert(1);
+}
+html.color .logo-mono {
+  filter: none;
+}
+html.color.dark .logo-mono {
+  background: #fff;
+  border-radius: 1rem;
+  padding: 0.6rem 1rem;
 }

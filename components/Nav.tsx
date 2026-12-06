@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 
 import ThemeToggle from "./ThemeToggle";
+import ColorToggle from "./ColorToggle";
 
 const links = [
   ["/work", "Work"],
@@ -15,11 +16,11 @@ const links = [
 export default function Nav() {
   const path = usePathname();
   return (
-    <nav className="relative z-10 mx-auto flex w-full max-w-6xl items-center justify-between gap-3 px-4 py-6 sm:px-8">
+    <nav className="relative z-10 mx-auto flex w-full max-w-6xl items-center justify-between gap-2 px-3 py-6 min-[360px]:px-4 sm:px-8">
       <Link href="/" aria-label="JustAGuy, home" className="shrink-0">
-        <img src="/logo.svg" alt="" width={67} height={32} className="h-6 w-auto sm:h-8 dark:invert" />
+        <img src="/logo.svg" alt="" width={67} height={32} className="h-5 w-auto min-[360px]:h-6 sm:h-8 dark:invert" />
       </Link>
-      <div className="flex items-center gap-1.5 text-[13px] font-medium sm:gap-6 sm:text-base">
+      <div className="flex items-center gap-1 text-[12px] font-medium min-[360px]:gap-1.5 min-[360px]:text-[13px] sm:gap-6 sm:text-base">
         {links.map(([href, label]) => (
           <Link
             key={href}
@@ -30,6 +31,7 @@ export default function Nav() {
             {label}
           </Link>
         ))}
+        <ColorToggle />
         <ThemeToggle />
       </div>
     </nav>

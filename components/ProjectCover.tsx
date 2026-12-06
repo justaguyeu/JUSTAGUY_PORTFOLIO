@@ -1,6 +1,6 @@
 type Project = { title: string; tag: string; domain: string; logo?: string };
 
-// Just the project's logo, no box. Black in light mode, white in dark mode.
+// Just the project's logo, no box. Black in light mode, white in dark mode, full colour in colour mode.
 export default function ProjectCover({ project, size = "md" }: { project: Project; size?: "sm" | "md" }) {
   const name = project.title.trim();
   const small = size === "sm";
@@ -11,7 +11,7 @@ export default function ProjectCover({ project, size = "md" }: { project: Projec
           src={project.logo}
           alt={`${name} logo`}
           loading="lazy"
-          className={`w-auto max-w-[85%] object-contain brightness-0 transition-transform duration-500 group-hover:scale-105 dark:invert ${small ? "max-h-12" : "max-h-28 sm:max-h-36"}`}
+          className={`w-auto max-w-[85%] object-contain transition-transform duration-500 group-hover:scale-105 logo-mono ${small ? "max-h-12" : "max-h-28 sm:max-h-36"}`}
         />
       ) : (
         <span className={`text-center font-bold leading-[0.95] tracking-tighter ${small ? "text-xl" : "text-4xl sm:text-5xl"}`}>{name}</span>
