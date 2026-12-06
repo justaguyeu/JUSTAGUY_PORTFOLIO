@@ -48,7 +48,7 @@ const Hero = () => {
 
       <div className="pointer-events-none relative mx-auto flex w-full max-w-6xl flex-1 flex-col justify-end px-5 pb-10 sm:px-8 lg:pb-16">
         <div className="lg:w-1/2">
-          <h1 aria-label="just a guy" className="text-[clamp(3.5rem,11vw,8.5rem)] font-bold leading-[0.85] tracking-tighter">
+          <h1 aria-label="just a guy" className="no-grad text-[clamp(3.5rem,11vw,8.5rem)] font-bold leading-[0.85] tracking-tighter">
             {['just', 'a guy'].map((word, w) => (
               <span key={word} aria-hidden className="block overflow-hidden pb-[0.12em]">
                 {[...word].map((letter, i) => (
