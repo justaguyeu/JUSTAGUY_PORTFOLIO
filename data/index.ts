@@ -107,7 +107,7 @@ export const projects = [
     title: "Jolita Safari",
     tag: "Safari website",
     domain: "jolitasafari.com",
-    des: "A website for an Arusha safari company, with its safari itineraries, destinations, a Plan Safari request form and a WhatsApp link to get in touch."
+    des: "A website for an Arusha safari company, with its safari itineraries, destinations, a Plan Safari request form and a WhatsApp link to get in touch.",
     link: "https://jolitasafari.com/",
   },
 ];
