@@ -1,7 +1,7 @@
 'use client';
 
 import * as THREE from 'three';
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { Canvas, extend, useThree, useFrame } from '@react-three/fiber';
 import { useGLTF, useTexture, Environment, Lightformer } from '@react-three/drei';
 import { BallCollider, CuboidCollider, Physics, RigidBody, useRopeJoint, useSphericalJoint } from '@react-three/rapier';
@@ -22,6 +22,71 @@ const letterColor = (n) => {
   return t < 0.5
     ? `color-mix(in srgb, var(--fg) ${100 - t * 200}%, var(--accent) ${t * 200}%)`
     : `color-mix(in srgb, var(--accent) ${100 - (t - 0.5) * 200}%, var(--accent2) ${(t - 0.5) * 200}%)`
+}
+
+// Number rain on the front of the card. The back of the card keeps its original image.
+const RAIN_SIZE = 1024
+const RAIN_FRONT = { x: 6, y: 6, w: 500, h: 764 }
+const CELL = 24
+
+function makeRain(baseMap) {
+  const canvas = document.createElement('canvas')
+  canvas.width = canvas.height = RAIN_SIZE
+  const ctx = canvas.getContext('2d')
+  ctx.fillStyle = '#000'
+  ctx.fillRect(0, 0, RAIN_SIZE, RAIN_SIZE)
+  if (baseMap && baseMap.image) ctx.drawImage(baseMap.image, 0, 0, RAIN_SIZE, RAIN_SIZE)
+  const { x, y, w, h } = RAIN_FRONT
+  ctx.fillStyle = '#000'
+  ctx.fillRect(0, 0, x + w + 6, y + h + 6)
+  const cols = Math.floor(w / CELL)
+  const rows = Math.floor(h / CELL)
+  const drops = Array.from({ length: cols }, () => ({ row: -Math.random() * rows * 0.6, speed: 0.5 + Math.random() * 0.9, last: '0' }))
+  const texture = new THREE.CanvasTexture(canvas)
+  texture.flipY = false
+  texture.colorSpace = baseMap ? baseMap.colorSpace : THREE.SRGBColorSpace
+  texture.anisotropy = 16
+  return { canvas, ctx, drops, cols, rows, texture, acc: 0 }
+}
+
+function stepRain(r, delta) {
+  r.acc += delta
+  if (r.acc < 1 / 24) return
+  r.acc = 0
+  const { ctx } = r
+  const { x, y, w, h } = RAIN_FRONT
+  const colour = document.documentElement.classList.contains('color')
+  const trail = colour ? '#2f8cff' : '#bdbdbd'
+  ctx.save()
+  ctx.beginPath()
+  ctx.rect(x, y, w, h)
+  ctx.clip()
+  ctx.fillStyle = 'rgba(0,0,0,0.09)'
+  ctx.fillRect(x, y, w, h)
+  ctx.font = `bold ${CELL - 4}px monospace`
+  ctx.textAlign = 'center'
+  ctx.textBaseline = 'top'
+  r.drops.forEach((d, i) => {
+    const px = x + i * CELL + CELL / 2
+    const prev = Math.floor(d.row)
+    if (prev >= 0 && prev < r.rows) {
+      ctx.fillStyle = trail
+      ctx.fillText(d.last, px, y + prev * CELL)
+    }
+    d.row += d.speed
+    const row = Math.floor(d.row)
+    if (row >= 0 && row < r.rows) {
+      d.last = String(Math.floor(Math.random() * 10))
+      ctx.fillStyle = '#ffffff'
+      ctx.fillText(d.last, px, y + row * CELL)
+    }
+    if (d.row > r.rows + Math.random() * 8) {
+      d.row = -Math.random() * 4
+      d.speed = 0.5 + Math.random() * 0.9
+    }
+  })
+  ctx.restore()
+  r.texture.needsUpdate = true
 }
 
 const Hero = () => {
@@ -84,6 +149,7 @@ function Band({ maxSpeed = 50, minSpeed = 10 }) {
   const segmentProps = { type: 'dynamic', canSleep: true, colliders: false, angularDamping: 2, linearDamping: 2 }
   const { nodes, materials } = useGLTF('/you.glb')
   const texture = useTexture('/band2.jpg')
+  const rain = useMemo(() => makeRain(materials.base.map), [materials])
   const { width, height } = useThree((state) => state.size)
   const [curve] = useState(() => new THREE.CatmullRomCurve3([new THREE.Vector3(), new THREE.Vector3(), new THREE.Vector3(), new THREE.Vector3()]))
   const [dragged, drag] = useState(false)
@@ -102,6 +168,7 @@ function Band({ maxSpeed = 50, minSpeed = 10 }) {
   }, [hovered, dragged])
 
   useFrame((state, delta) => {
+    stepRain(rain, delta)
     if (dragged) {
       vec.set(state.pointer.x, state.pointer.y, 0.5).unproject(state.camera)
       dir.copy(vec).sub(state.camera.position).normalize()
@@ -155,7 +222,7 @@ function Band({ maxSpeed = 50, minSpeed = 10 }) {
             onPointerUp={(e) => (e.target.releasePointerCapture(e.pointerId), drag(false))}
             onPointerDown={(e) => (e.target.setPointerCapture(e.pointerId), drag(new THREE.Vector3().copy(e.point).sub(vec.copy(card.current.translation()))))}>
             <mesh geometry={nodes.card.geometry}>
-              <meshPhysicalMaterial map={materials.base.map} map-anisotropy={16} clearcoat={1} clearcoatRoughness={0.15} roughness={0.3} metalness={0.5} />
+              <meshPhysicalMaterial map={rain.texture} clearcoat={1} clearcoatRoughness={0.15} roughness={0.3} metalness={0.5} />
             </mesh>
             <mesh geometry={nodes.clip.geometry} material={materials.metal} material-roughness={0.3} />
             <mesh geometry={nodes.clamp.geometry} material={materials.metal} />
