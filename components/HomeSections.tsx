@@ -1,10 +1,10 @@
 "use client";
 
-import { ReactNode, useEffect, useRef, useState } from "react";
+import { ReactNode } from "react";
 import Link from "next/link";
-import { animate, motion, useInView } from "framer-motion";
+import { motion } from "framer-motion";
 
-import { projects, testimonials, workExperience } from "@/data";
+import { workExperience } from "@/data";
 
 const wrap = "mx-auto max-w-6xl px-5 sm:px-8";
 const title = "text-4xl sm:text-6xl font-bold tracking-tight leading-none";
@@ -76,45 +76,5 @@ export const CareerJourney = () => (
         </motion.li>
       ))}
     </ol>
-  </section>
-);
-
-function Count({ to }: { to: number }) {
-  const ref = useRef<HTMLSpanElement>(null);
-  const seen = useInView(ref, { once: true });
-  const [n, setN] = useState(0);
-  useEffect(() => {
-    if (!seen) return;
-    const c = animate(0, to, { duration: 1.6, ease: "easeOut", onUpdate: (v) => setN(Math.round(v)) });
-    return () => c.stop();
-  }, [seen, to]);
-  return <span ref={ref}>{n}</span>;
-}
-
-const stats: [number, string, string][] = [
-  [projects.length, "Live projects", "Websites and platforms you can open and use today."],
-  [testimonials.length, "Client reviews", "Words from the people I have built for."],
-  [10, "Tools and technologies", "From React and Django to Figma and Adobe."],
-];
-
-export const Achievements = () => (
-  <section className="border-y border-[var(--line)] py-24">
-    <div className={wrap}>
-      <Reveal>
-        <h2 className={title}>In numbers</h2>
-        <p className={lead}>A quick look at the work so far.</p>
-      </Reveal>
-      <div className="mt-12 grid gap-6 sm:grid-cols-3">
-        {stats.map(([n, label, text], i) => (
-          <Reveal key={label} delay={i * 0.1} className="rounded-2xl border border-[var(--line)] p-7">
-            <p className="text-6xl font-bold tracking-tighter sm:text-7xl" style={{ color: "var(--accent)" }}>
-              <Count to={n} />
-            </p>
-            <h3 className="mt-4 text-xl font-bold">{label}</h3>
-            <p className="mt-2 text-[var(--muted)]">{text}</p>
-          </Reveal>
-        ))}
-      </div>
-    </div>
   </section>
 );
