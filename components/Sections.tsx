@@ -4,6 +4,7 @@ import { ReactNode, useState } from "react";
 import Link from "next/link";
 import { motion, useScroll } from "framer-motion";
 
+import ProjectCover from "./ProjectCover";
 import { companies, projects, socialMedia, testimonials, workExperience } from "@/data";
 
 const wrap = "mx-auto max-w-6xl px-5 sm:px-8";
@@ -77,18 +78,16 @@ export const Work = ({ limit }: { limit?: number }) => (
   <section className={`${wrap} ${limit ? "py-24" : "pb-24"}`}>
     {limit && (
       <Reveal>
-        <h2 className={title}>Selected work</h2>
-        <p className={lead}>Websites for an IT company, two clothing brands and a foundation. Select any project to visit the live site.</p>
+        <h2 className={title}>Sample work</h2>
+        <p className={lead}>Real websites and platforms I have built, all live right now. Open any project to see it for yourself.</p>
       </Reveal>
     )}
     <div className="mt-12 grid gap-x-8 gap-y-14 md:grid-cols-2">
       {projects.slice(0, limit).map((p, i) => (
         <Reveal key={p.id} delay={(i % 2) * 0.15}>
         <a href={p.link} target="_blank" rel="noopener noreferrer" className="group block">
-          <div className="flex aspect-[4/3] items-end justify-center overflow-hidden rounded-2xl border border-[var(--line)] bg-[var(--fg)] px-6 pt-6">
-            <img src={p.img} alt={`${p.title.trim()} website`} loading="lazy" className="w-full grayscale transition duration-500 group-hover:scale-110" />
-          </div>
-          <h3 className="mt-5 text-2xl font-bold underline-offset-4 group-hover:underline">{p.title}</h3>
+          <ProjectCover project={p} />
+          <h3 className="mt-5 text-2xl font-bold underline-offset-4 group-hover:underline">{p.title.trim()}</h3>
           <p className="mt-2 max-w-md text-[var(--muted)]">{p.des}</p>
         </a>
         </Reveal>

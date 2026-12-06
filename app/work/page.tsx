@@ -13,8 +13,8 @@ export default function WorkPage() {
         <PageHero
           lines={["things", "I've made"]}
           intro={[
-            "Websites and web applications for businesses, brands and a foundation.",
-            "Pick a picture to jump to the project, then visit the live site.",
+            "Live websites and platforms for businesses and travel companies in Tanzania and across East Africa.",
+            "Pick a project to jump to it, then visit the live site.",
           ]}
         >
           <WorkCollage />

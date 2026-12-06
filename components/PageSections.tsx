@@ -3,6 +3,7 @@
 import { FormEvent, ReactNode, useState } from "react";
 import { motion } from "framer-motion";
 
+import ProjectCover from "./ProjectCover";
 import { projects } from "@/data";
 
 const wrap = "mx-auto max-w-6xl px-5 sm:px-8";
@@ -22,9 +23,9 @@ const Reveal = ({ children, className }: { children: ReactNode; className?: stri
 
 export const WorkCollage = () => (
   <div className="grid grid-cols-2 gap-4">
-    {projects.map((p, i) => (
-      <a key={p.id} href={`#project-${p.id}`} className={`block overflow-hidden rounded-2xl bg-black px-3 pt-3 transition-transform hover:-rotate-2 ${i % 2 ? "translate-y-6" : ""}`}>
-        <img src={p.img} alt={p.title.trim()} className="aspect-[4/3] w-full object-cover object-top grayscale" />
+    {projects.slice(0, 4).map((p, i) => (
+      <a key={p.id} href={`#project-${p.id}`} className={`group block transition-transform hover:-rotate-2 ${i % 2 ? "translate-y-6" : ""}`}>
+        <ProjectCover project={p} size="sm" />
       </a>
     ))}
   </div>
@@ -35,8 +36,8 @@ export const ProjectRows = () => (
     {projects.map((p, i) => (
       <Reveal key={p.id}>
         <article id={`project-${p.id}`} className="grid scroll-mt-8 items-center gap-8 lg:grid-cols-5">
-          <a href={p.link} target="_blank" rel="noopener noreferrer" className={`group block overflow-hidden rounded-2xl border border-[var(--line)] bg-black px-6 pt-6 lg:col-span-3 ${i % 2 ? "lg:order-2" : ""}`}>
-            <img src={p.img} alt={`${p.title.trim()} website`} loading="lazy" className="w-full grayscale transition duration-500 group-hover:scale-105" />
+          <a href={p.link} target="_blank" rel="noopener noreferrer" className={`group block lg:col-span-3 ${i % 2 ? "lg:order-2" : ""}`}>
+            <ProjectCover project={p} />
           </a>
           <div className="lg:col-span-2">
             <h2 className="text-3xl font-bold sm:text-4xl">{p.title.trim()}</h2>
