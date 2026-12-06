@@ -88,7 +88,7 @@ const toolbox = [
 
 export const Toolbox = () => (
   <section className={`${wrap} py-24`}>
-    <Reveal><h2 className={title}>My toolbox</h2></Reveal>
+    <Reveal><h2 className={title}>Skills and technologies</h2></Reveal>
     <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
       {toolbox.map(([group, tools]) => (
         <Reveal key={group} className="rounded-2xl border border-[var(--line)] p-6">
