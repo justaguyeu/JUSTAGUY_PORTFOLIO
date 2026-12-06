@@ -187,7 +187,7 @@ export const Footer = ({ cta = true }: { cta?: boolean }) => (
     <div className={wrap}>
       {cta && (
         <div className="mb-16">
-          <h2 className={`${title} max-w-3xl`}>Have an idea? Let&apos;s build it.</h2>
+          <h2 className={`${title} max-w-3xl`}>Have an idea? <span className="grad-text">Let&apos;s build it.</span></h2>
           <Link href="/contact" className={`${button} mt-8 bg-[var(--fg)] text-[var(--bg)] hover:opacity-80`}>
             Get in touch
           </Link>

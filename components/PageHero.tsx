@@ -21,7 +21,7 @@ export default function PageHero({ lines, intro, children }: { lines: string[]; 
                   animate={{ y: 0 }}
                   transition={{ delay: 0.15 + i * 0.2, duration: 0.8, ease: [0.2, 0.8, 0.2, 1] }}
                 >
-                  {line}
+                  <span className={i === lines.length - 1 ? "grad-text" : undefined}>{line}</span>
                 </motion.span>
               </span>
             ))}

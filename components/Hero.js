@@ -16,6 +16,14 @@ extend({ MeshLineGeometry, MeshLineMaterial });
 useGLTF.preload('/you.glb');
 useTexture.preload('/band2.jpg');
 
+// Black at the start of the headline, then Sky blue, then light sky blue at the end.
+const letterColor = (n) => {
+  const t = n / 8
+  return t < 0.5
+    ? `color-mix(in srgb, var(--fg) ${100 - t * 200}%, var(--accent) ${t * 200}%)`
+    : `color-mix(in srgb, var(--accent) ${100 - (t - 0.5) * 200}%, var(--accent2) ${(t - 0.5) * 200}%)`
+}
+
 const Hero = () => {
   return (
     <header className="relative flex min-h-[100svh] flex-col overflow-hidden">
@@ -47,6 +55,7 @@ const Hero = () => {
                   <motion.span
                     key={i}
                     className="inline-block whitespace-pre"
+                    style={{ color: letterColor(w === 0 ? i : 4 + i) }}
                     initial={{ y: '110%' }}
                     animate={{ y: 0 }}
                     transition={{ delay: 0.2 + w * 0.25 + i * 0.05, duration: 0.7, ease: [0.2, 0.8, 0.2, 1] }}
@@ -60,8 +69,8 @@ const Hero = () => {
           <p className="mt-4 max-w-md text-lg sm:text-xl">
             I&apos;m Always, a designer and frontend developer in Tanzania. I turn rough ideas into websites and apps that look sharp and are easy to use.
           </p>
-          <Link href="/work" className="pointer-events-auto mt-7 inline-block rounded-full bg-[var(--fg)] px-6 py-3 font-medium text-[var(--bg)] transition-transform hover:scale-105">
-            See my work
+          <Link href="/contact" className="pointer-events-auto mt-7 inline-block rounded-full bg-[var(--fg)] px-6 py-3 font-medium text-[var(--bg)] transition-transform hover:scale-105">
+            Your idea is here
           </Link>
         </div>
       </div>

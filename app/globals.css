@@ -9,6 +9,7 @@
   --line: #d4d4d4;
   --glow: #e8e8e8;
   --accent: var(--fg);
+  --accent2: var(--fg);
   --page: var(--bg);
 }
 
@@ -80,6 +81,7 @@ html.color {
   --line: #d6e2f7;
   --glow: #c9dcff;
   --accent: #0a4fd6;
+  --accent2: #2bb3f3;
   --page: #ffffff;
 }
 
@@ -90,6 +92,7 @@ html.color.dark {
   --line: #1f3d78;
   --glow: #1d4fb8;
   --accent: #3f86ff;
+  --accent2: #7dd3fc;
   --page: #051431;
 }
 
@@ -133,4 +136,13 @@ html.color.dark .logo-mono {
   background: #fff;
   border-radius: 1rem;
   padding: 0.6rem 1rem;
+}
+
+/* Gradient lettering: black to Sky blue in colour mode, plain text otherwise. */
+.grad-text {
+  display: inline-block;
+  background-image: linear-gradient(90deg, var(--accent), var(--accent2));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
 }
