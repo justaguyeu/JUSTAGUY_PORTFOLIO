@@ -8,6 +8,7 @@ import ThemeToggle from "./ThemeToggle";
 const links = [
   ["/work", "Work"],
   ["/about", "About"],
+  ["/pricing", "Pricing"],
   ["/contact", "Contact"],
 ];
 
