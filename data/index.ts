@@ -97,17 +97,17 @@ export const projects = [
   {
     id: 4,
     title: "Ujenzi Linking Solutions",
-    tag: "Website",
+    tag: "Business website",
     domain: "ujenzilinkingsolutions.world",
-    des: "A live website for Ujenzi Linking Solutions.",
+    des: "A website for a Dar es Salaam company that connects clients with construction professionals and suppliers, from architects and engineers to contractors and fundis.",
     link: "https://ujenzilinkingsolutions.world/",
   },
   {
     id: 5,
     title: "Jolita Safari",
-    tag: "Website",
+    tag: "Safari website",
     domain: "jolitasafari.com",
-    des: "A live website for Jolita Safari.",
+    des: "A website for an Arusha safari company, with its safari itineraries, destinations, a Plan Safari request form and a WhatsApp link to get in touch."
     link: "https://jolitasafari.com/",
   },
 ];
