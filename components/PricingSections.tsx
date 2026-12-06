@@ -95,7 +95,7 @@ const categories: Category[] = [
 ];
 
 export const PriceSummary = () => (
-  <div className="rounded-3xl bg-[var(--fg)] p-7 text-[var(--bg)]">
+  <div className="rounded-3xl bg-[var(--fg)] p-5 text-[var(--bg)] sm:p-7">
     <p className="text-lg opacity-70">Prices start from, in Tanzanian shillings</p>
     <ul className="mt-4 divide-y divide-current/20">
       {[
@@ -105,9 +105,9 @@ export const PriceSummary = () => (
         ["Web applications", "1,500,000"],
         ["Business systems", "3,000,000"],
       ].map(([n, p]) => (
-        <li key={n} className="flex items-baseline justify-between gap-4 py-3">
-          <span className="text-lg">{n}</span>
-          <span className="text-xl font-bold">{p}</span>
+        <li key={n} className="flex items-baseline justify-between gap-3 py-3">
+          <span className="min-w-0 text-base sm:text-lg">{n}</span>
+          <span className="shrink-0 text-lg font-bold sm:text-xl">{p}</span>
         </li>
       ))}
     </ul>

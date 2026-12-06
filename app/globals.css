@@ -22,10 +22,18 @@
 }
 
 html {
+  --rail: 30px;
   scroll-behavior: smooth;
 }
 
+@media (min-width: 640px) {
+  html {
+    --rail: 44px;
+  }
+}
+
 body {
+  padding-left: var(--rail);
   background: var(--page);
   background-attachment: fixed;
   color: var(--fg);
@@ -213,5 +221,32 @@ html.color .bg-\[var\(--fg\)\] :is(h1, h2, h3) {
   }
   .logo-wave-track > [aria-hidden] {
     display: none;
+  }
+}
+
+/* Left rail of tools: text runs top to bottom, the whole list slides downward. */
+.tool-rail {
+  width: var(--rail);
+}
+.tool-rail-track {
+  width: 100%;
+  animation: rail-fall 40s linear infinite;
+}
+.tool-rail-item {
+  writing-mode: vertical-rl;
+  white-space: nowrap;
+  line-height: 1;
+}
+@keyframes rail-fall {
+  from {
+    transform: translateY(-50%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tool-rail-track {
+    animation: none;
   }
 }

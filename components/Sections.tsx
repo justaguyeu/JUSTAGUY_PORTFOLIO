@@ -33,17 +33,18 @@ export const Skills = () => {
   return (
     <>
       <motion.div aria-hidden className="fixed inset-x-0 top-0 z-50 h-1 origin-left bg-[var(--accent)]" style={{ scaleX: scrollYProgress }} />
-      <section aria-label="Tools I use" className="overflow-hidden bg-[var(--fg)] py-5 text-[var(--bg)]">
-        <div className="marquee">
+      {/* Left-edge rail: the tools I use, falling from top to bottom while you scroll */}
+      <aside aria-label="Tools I use" className="tool-rail fixed bottom-0 left-0 top-[72px] z-30 overflow-hidden bg-[var(--fg)] text-[var(--bg)] sm:top-20">
+        <div className="tool-rail-track">
           {[0, 1].map((copy) => (
-            <ul key={copy} aria-hidden={copy === 1 || undefined} className="flex flex-wrap">
+            <ul key={copy} aria-hidden={copy === 1 || undefined} className="flex flex-col items-center">
               {stack.map((s) => (
-                <li key={s} className="px-6 text-2xl font-bold sm:text-3xl">{s}</li>
+                <li key={s} className="tool-rail-item py-5 text-lg font-bold sm:text-2xl">{s}</li>
               ))}
             </ul>
           ))}
         </div>
-      </section>
+      </aside>
     </>
   );
 };
