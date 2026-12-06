@@ -77,6 +77,7 @@ export const projects = [
     domain: "nepofly.co.tz",
     des: "A free social platform for Tanzanian businesses and creators. Sellers post products, share reels and 24-hour stories, chat with customers and build a following.",
     link: "https://nepofly.co.tz/",
+    logo: "/logos/nepo.svg",
   },
   {
     id: 2,
@@ -85,6 +86,7 @@ export const projects = [
     domain: "inquiry.safariasap.com",
     des: "A multi-step enquiry form for safari travellers. They choose the kind of trip, dates, group size and budget, and send it to the reservations team.",
     link: "https://inquiry.safariasap.com/",
+    logo: "/logos/asap.svg",
   },
   {
     id: 3,
@@ -93,6 +95,7 @@ export const projects = [
     domain: "authenticartandgallery.com",
     des: "A website for an Arusha printing, design and art business, with its services, portfolio, shop, history and a WhatsApp link to ask for a quote.",
     link: "https://authenticartandgallery.com/",
+    logo: "/logos/authentic.png",
   },
   {
     id: 4,
@@ -101,6 +104,7 @@ export const projects = [
     domain: "ujenzilinkingsolutions.world",
     des: "A website for a Dar es Salaam company that connects clients with construction professionals and suppliers, from architects and engineers to contractors and fundis.",
     link: "https://ujenzilinkingsolutions.world/",
+    logo: "/logos/ujenzi.svg",
   },
   {
     id: 5,
@@ -109,6 +113,25 @@ export const projects = [
     domain: "jolitasafari.com",
     des: "A website for an Arusha safari company, with its safari itineraries, destinations, a Plan Safari request form and a WhatsApp link to get in touch.",
     link: "https://jolitasafari.com/",
+    logo: "/logos/jolita.png",
+  },
+  {
+    id: 6,
+    title: "Collin Africa",
+    tag: "Safari website",
+    domain: "collinafrica.com",
+    des: "A website for an Arusha tour company, with safaris, Kilimanjaro climbs, Zanzibar stays and day trips, plus a travel blog, guest reviews, a Plan My Trip form and several languages.",
+    link: "https://collinafrica.com/",
+    logo: "/logos/collin.svg",
+  },
+  {
+    id: 7,
+    title: "MoDSU",
+    tag: "Organisation website",
+    domain: "modsustudentsunion.com",
+    des: "A website for the Moyamba District Students' Union in Sierra Leone, a student-led group founded in 2020. It covers scholarships, leadership, mentorship, advocacy, programs, membership and contact.",
+    link: "https://www.modsustudentsunion.com/",
+    logo: "/logos/modsu.png",
   },
 ];
 
