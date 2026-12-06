@@ -82,22 +82,48 @@ export const Work = ({ limit }: { limit?: number }) => (
         <p className={lead}>Real websites and platforms I have built, all live right now. Open any project to see it for yourself.</p>
       </Reveal>
     )}
-    <div className="mt-12 grid gap-x-8 gap-y-14 md:grid-cols-2">
-      {projects.slice(0, limit).map((p, i) => (
-        <Reveal key={p.id} delay={(i % 2) * 0.15}>
-        <a href={p.link} target="_blank" rel="noopener noreferrer" className="group block">
-          <ProjectCover project={p} />
-          <h3 className="mt-5 text-2xl font-bold underline-offset-4 group-hover:underline">{p.title.trim()}</h3>
-          <p className="mt-2 max-w-md text-[var(--muted)]">{p.des}</p>
-        </a>
-        </Reveal>
-      ))}
-    </div>
-    {limit && (
-      <div className="mt-14 text-center">
-        <Link href="/work" className={`${button} border border-[var(--fg)] hover:bg-[var(--fg)] hover:text-[var(--bg)]`}>
-          Load more
-        </Link>
+    {limit ? (
+      <>
+        {/* Home page: all client logos drifting left to right in a wave */}
+        <div className="logo-wave mt-14 overflow-hidden py-10" aria-label="Logos of the projects I have built">
+          <div className="logo-wave-track">
+            {[...projects, ...projects].map((p, i) => (
+              <a
+                key={`${p.id}-${i}`}
+                href={p.link}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-hidden={i >= projects.length ? true : undefined}
+                tabIndex={i >= projects.length ? -1 : undefined}
+                className="wave-item group mx-8 flex h-20 shrink-0 items-center sm:mx-14 sm:h-28"
+                style={{ ["--i" as string]: i }}
+              >
+                {p.logo ? (
+                  <img src={p.logo} alt={`${p.title.trim()} logo`} loading="lazy" className="logo-mono h-14 w-auto max-w-none object-contain transition-transform duration-300 group-hover:scale-110 sm:h-20" />
+                ) : (
+                  <span className="text-2xl font-bold">{p.title.trim()}</span>
+                )}
+              </a>
+            ))}
+          </div>
+        </div>
+        <div className="mt-6 text-center">
+          <Link href="/work" className={`${button} border border-[var(--fg)] hover:bg-[var(--fg)] hover:text-[var(--bg)]`}>
+            Have a look
+          </Link>
+        </div>
+      </>
+    ) : (
+      <div className="mt-12 grid gap-x-8 gap-y-14 md:grid-cols-2">
+        {projects.map((p, i) => (
+          <Reveal key={p.id} delay={(i % 2) * 0.15}>
+            <a href={p.link} target="_blank" rel="noopener noreferrer" className="group block">
+              <ProjectCover project={p} />
+              <h3 className="mt-5 text-2xl font-bold underline-offset-4 group-hover:underline">{p.title.trim()}</h3>
+              <p className="mt-2 max-w-md text-[var(--muted)]">{p.des}</p>
+            </a>
+          </Reveal>
+        ))}
       </div>
     )}
   </section>
