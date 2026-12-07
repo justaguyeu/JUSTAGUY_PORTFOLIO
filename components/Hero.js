@@ -18,7 +18,7 @@ useTexture.preload('/band2.jpg');
 
 // Black at the start of the headline, then Sky blue, then light sky blue at the end.
 const letterColor = (n) => {
-  const t = n / 12
+  const t = n / 25
   return t < 0.5
     ? `color-mix(in srgb, var(--fg) ${100 - t * 200}%, var(--accent) ${t * 200}%)`
     : `color-mix(in srgb, var(--accent) ${100 - (t - 0.5) * 200}%, var(--accent2) ${(t - 0.5) * 200}%)`
@@ -112,6 +112,8 @@ function CodeLetter({ char, delay }) {
   return shown
 }
 
+const HEADLINE = ['Future', 'is here', 'only', 'raw codes']
+
 const Hero = () => {
   return (
     <header className="relative flex min-h-[100svh] flex-col overflow-hidden">
@@ -136,26 +138,23 @@ const Hero = () => {
 
       <div className="pointer-events-none relative mx-auto flex w-full max-w-6xl flex-1 flex-col justify-end px-5 pb-10 sm:px-8 lg:pb-16">
         <div className="lg:w-1/2">
-          <h1 aria-label="Future is here, only raw codes" className="no-grad font-mono text-[clamp(2.5rem,8.2vw,6.25rem)] font-bold leading-[0.95] tracking-tight">
-            {['Future', 'is here'].map((word, w) => (
+          <h1 aria-label="Future is here, only raw codes" className="no-grad font-mono text-[clamp(2.25rem,6.4vw,5.25rem)] font-bold leading-[0.95] tracking-tight">
+            {HEADLINE.map((word, w) => (
               <span key={word} aria-hidden className="block overflow-hidden pb-[0.1em]">
                 {[...word].map((letter, i) => (
                   <motion.span
                     key={i}
                     className="inline-block whitespace-pre"
-                    style={{ color: letterColor(w === 0 ? i : 6 + i) }}
+                    style={{ color: letterColor(HEADLINE.slice(0, w).join('').length + i) }}
                     initial={{ y: '110%' }}
                     animate={{ y: 0 }}
-                    transition={{ delay: 0.2 + w * 0.25 + i * 0.05, duration: 0.7, ease: [0.2, 0.8, 0.2, 1] }}
+                    transition={{ delay: 0.2 + w * 0.2 + i * 0.04, duration: 0.7, ease: [0.2, 0.8, 0.2, 1] }}
                   >
-                    <CodeLetter char={letter} delay={0.2 + w * 0.25 + i * 0.05} />
+                    <CodeLetter char={letter} delay={0.2 + w * 0.2 + i * 0.04} />
                   </motion.span>
                 ))}
               </span>
             ))}
-            <span aria-hidden className="mt-3 block text-[0.3em] font-medium leading-[1.4] tracking-normal text-[var(--accent)]">
-              only raw codes
-            </span>
           </h1>
           <p className="mt-4 max-w-lg text-base leading-relaxed sm:text-lg">
             I&apos;m a creative designer and frontend developer passionate about transforming ideas into beautiful, modern, and user-friendly digital experiences. I design and build websites and applications that combine clean aesthetics, functionality, and seamless user experiences.
