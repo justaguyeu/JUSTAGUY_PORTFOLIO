@@ -13,7 +13,7 @@ export default function AboutPage() {
         <PageHero
           lines={["hi, I'm", "Always"]}
           intro={[
-            "I go by JustAGuy. I'm a designer and developer based in Tanzania who enjoys turning ideas into reliable software.",
+            "I go by JustAGuy. I'm a designer and developer who enjoys turning ideas into reliable software.",
             "I work across frontend, backend and design, so I can think about how something looks, how it feels to use and how it holds up behind the scenes.",
           ]}
         >

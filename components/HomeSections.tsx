@@ -40,7 +40,7 @@ export const AboutPreview = () => (
       <Reveal delay={0.1} className="min-w-0">
         <h2 className={title}>About me</h2>
         <p className="mt-6 max-w-xl text-lg leading-relaxed">
-          I&apos;m Always, also known as JustAGuy. I&apos;m a designer and developer in Tanzania who enjoys turning ideas into reliable software.
+          I&apos;m Always, also known as JustAGuy. I&apos;m a designer and developer who enjoys turning ideas into reliable software.
         </p>
         <p className="mt-4 max-w-xl text-lg leading-relaxed text-[var(--muted)]">
           I work across frontend, backend and design, so I think about how something looks, how it feels to use and how it holds up behind the scenes.
