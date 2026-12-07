@@ -136,9 +136,12 @@ const Hero = () => {
 
       <div className="pointer-events-none relative mx-auto flex w-full max-w-6xl flex-1 flex-col justify-end px-5 pb-10 sm:px-8 lg:pb-16">
         <div className="lg:w-1/2">
-          <h1 aria-label="Future is here" className="no-grad text-[clamp(3.5rem,11vw,8.5rem)] font-bold leading-[0.85] tracking-tighter">
+          <h1 aria-label="Future is here" className="no-grad font-mono text-[clamp(2.5rem,8.2vw,6.25rem)] font-bold leading-[0.95] tracking-tight">
+            <span aria-hidden className="block text-[0.32em] font-medium leading-[1.6] tracking-normal text-[var(--accent)]">
+              {'<h1>'}
+            </span>
             {['Future', 'is here'].map((word, w) => (
-              <span key={word} aria-hidden className="block overflow-hidden pb-[0.12em]">
+              <span key={word} aria-hidden className="block overflow-hidden pb-[0.1em] pl-[0.6ch]">
                 {[...word].map((letter, i) => (
                   <motion.span
                     key={i}
@@ -153,6 +156,9 @@ const Hero = () => {
                 ))}
               </span>
             ))}
+            <span aria-hidden className="block text-[0.32em] font-medium leading-[1.6] tracking-normal text-[var(--accent)]">
+              {'</h1>'}
+            </span>
           </h1>
           <p className="mt-4 max-w-lg text-base leading-relaxed sm:text-lg">
             I&apos;m a creative designer and frontend developer passionate about transforming ideas into beautiful, modern, and user-friendly digital experiences. I design and build websites and applications that combine clean aesthetics, functionality, and seamless user experiences.
