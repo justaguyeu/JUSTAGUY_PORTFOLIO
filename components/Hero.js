@@ -136,12 +136,9 @@ const Hero = () => {
 
       <div className="pointer-events-none relative mx-auto flex w-full max-w-6xl flex-1 flex-col justify-end px-5 pb-10 sm:px-8 lg:pb-16">
         <div className="lg:w-1/2">
-          <h1 aria-label="Future is here" className="no-grad font-mono text-[clamp(2.5rem,8.2vw,6.25rem)] font-bold leading-[0.95] tracking-tight">
-            <span aria-hidden className="block text-[0.32em] font-medium leading-[1.6] tracking-normal text-[var(--accent)]">
-              {'<h1>'}
-            </span>
+          <h1 aria-label="Future is here, only raw codes" className="no-grad font-mono text-[clamp(2.5rem,8.2vw,6.25rem)] font-bold leading-[0.95] tracking-tight">
             {['Future', 'is here'].map((word, w) => (
-              <span key={word} aria-hidden className="block overflow-hidden pb-[0.1em] pl-[0.6ch]">
+              <span key={word} aria-hidden className="block overflow-hidden pb-[0.1em]">
                 {[...word].map((letter, i) => (
                   <motion.span
                     key={i}
@@ -156,8 +153,8 @@ const Hero = () => {
                 ))}
               </span>
             ))}
-            <span aria-hidden className="block text-[0.32em] font-medium leading-[1.6] tracking-normal text-[var(--accent)]">
-              {'</h1>'}
+            <span aria-hidden className="mt-3 block text-[0.3em] font-medium leading-[1.4] tracking-normal text-[var(--accent)]">
+              only raw codes
             </span>
           </h1>
           <p className="mt-4 max-w-lg text-base leading-relaxed sm:text-lg">
