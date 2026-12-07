@@ -18,7 +18,7 @@ useTexture.preload('/band2.jpg');
 
 // Black at the start of the headline, then Sky blue, then light sky blue at the end.
 const letterColor = (n) => {
-  const t = n / 8
+  const t = n / 12
   return t < 0.5
     ? `color-mix(in srgb, var(--fg) ${100 - t * 200}%, var(--accent) ${t * 200}%)`
     : `color-mix(in srgb, var(--accent) ${100 - (t - 0.5) * 200}%, var(--accent2) ${(t - 0.5) * 200}%)`
@@ -89,6 +89,29 @@ function stepRain(r, delta) {
   r.texture.needsUpdate = true
 }
 
+// One headline letter. It flickers through raw code characters, then settles on the real letter.
+const CODE = '{}[]()<>/\\;:=+-*&|!?#$%0123456789'
+function CodeLetter({ char, delay }) {
+  const [shown, setShown] = useState(char)
+  useEffect(() => {
+    if (char === ' ' || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    const start = performance.now() + delay * 1000
+    const end = start + 900
+    const id = setInterval(() => {
+      const now = performance.now()
+      if (now < start) return setShown(CODE[Math.floor(Math.random() * CODE.length)])
+      if (now >= end) {
+        setShown(char)
+        clearInterval(id)
+        return
+      }
+      setShown(CODE[Math.floor(Math.random() * CODE.length)])
+    }, 50)
+    return () => clearInterval(id)
+  }, [char, delay])
+  return shown
+}
+
 const Hero = () => {
   return (
     <header className="relative flex min-h-[100svh] flex-col overflow-hidden">
@@ -113,19 +136,19 @@ const Hero = () => {
 
       <div className="pointer-events-none relative mx-auto flex w-full max-w-6xl flex-1 flex-col justify-end px-5 pb-10 sm:px-8 lg:pb-16">
         <div className="lg:w-1/2">
-          <h1 aria-label="just a guy" className="no-grad text-[clamp(3.5rem,11vw,8.5rem)] font-bold leading-[0.85] tracking-tighter">
-            {['just', 'a guy'].map((word, w) => (
+          <h1 aria-label="Future is here" className="no-grad text-[clamp(3.5rem,11vw,8.5rem)] font-bold leading-[0.85] tracking-tighter">
+            {['Future', 'is here'].map((word, w) => (
               <span key={word} aria-hidden className="block overflow-hidden pb-[0.12em]">
                 {[...word].map((letter, i) => (
                   <motion.span
                     key={i}
                     className="inline-block whitespace-pre"
-                    style={{ color: letterColor(w === 0 ? i : 4 + i) }}
+                    style={{ color: letterColor(w === 0 ? i : 6 + i) }}
                     initial={{ y: '110%' }}
                     animate={{ y: 0 }}
                     transition={{ delay: 0.2 + w * 0.25 + i * 0.05, duration: 0.7, ease: [0.2, 0.8, 0.2, 1] }}
                   >
-                    {letter}
+                    <CodeLetter char={letter} delay={0.2 + w * 0.25 + i * 0.05} />
                   </motion.span>
                 ))}
               </span>
