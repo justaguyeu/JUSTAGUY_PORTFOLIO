@@ -18,7 +18,7 @@ useTexture.preload('/band2.jpg');
 
 // Black at the start of the headline, then Sky blue, then light sky blue at the end.
 const letterColor = (n) => {
-  const t = n / 25
+  const t = n / 12
   return t < 0.5
     ? `color-mix(in srgb, var(--fg) ${100 - t * 200}%, var(--accent) ${t * 200}%)`
     : `color-mix(in srgb, var(--accent) ${100 - (t - 0.5) * 200}%, var(--accent2) ${(t - 0.5) * 200}%)`
@@ -112,7 +112,8 @@ function CodeLetter({ char, delay }) {
   return shown
 }
 
-const HEADLINE = ['Future', 'is here', 'only', 'raw codes']
+const HEADLINE = ['Future', 'is here']
+const SUBLINE = "AI didn't make the fundamentals less important."
 
 const Hero = () => {
   return (
@@ -138,7 +139,7 @@ const Hero = () => {
 
       <div className="pointer-events-none relative mx-auto flex w-full max-w-6xl flex-1 flex-col justify-end px-5 pb-10 sm:px-8 lg:pb-16">
         <div className="lg:w-1/2">
-          <h1 aria-label="Future is here, only raw codes" className="no-grad text-[clamp(2.75rem,7.6vw,6.25rem)] font-bold leading-[0.9] tracking-tighter">
+          <h1 aria-label={`Future is here. ${SUBLINE}`} className="no-grad text-[clamp(2.75rem,7.6vw,6.25rem)] font-bold leading-[0.9] tracking-tighter">
             {HEADLINE.map((word, w) => (
               <span key={word} aria-hidden className="block overflow-hidden pb-[0.1em]">
                 {[...word].map((letter, i) => (
@@ -155,6 +156,9 @@ const Hero = () => {
                 ))}
               </span>
             ))}
+            <span aria-hidden className="grad-text mt-5 block max-w-[20ch] text-[0.36em] font-bold leading-[1.15] tracking-tight">
+              {SUBLINE}
+            </span>
           </h1>
           <p className="mt-4 max-w-lg text-base leading-relaxed sm:text-lg">
             I&apos;m a creative designer and frontend developer passionate about transforming ideas into beautiful, modern, and user-friendly digital experiences. I design and build websites and applications that combine clean aesthetics, functionality, and seamless user experiences.
