@@ -13,7 +13,7 @@ export default function WorkPage() {
         <PageHero
           lines={["things", "I've made"]}
           intro={[
-            "Live websites and platforms for businesses and travel companies in Tanzania and across East Africa.",
+            "Live websites and platforms for businesses, travel companies and organisations.",
             "Pick a project to jump to it, then visit the live site.",
           ]}
         >

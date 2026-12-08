@@ -13,7 +13,7 @@ export const metadata: Metadata = {
     apple: "/apple-touch-icon.png",
   },
   title: "JustAGuy, designer and frontend developer",
-  description: "Always designs and builds websites and apps. Based in Tanzania.",
+  description: "Always designs and builds websites and apps.",
 };
 
 export default function RootLayout({

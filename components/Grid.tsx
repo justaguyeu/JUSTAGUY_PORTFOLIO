@@ -13,7 +13,7 @@ const Grid = () => {
           </p>
           <TextGenerateEffect words="Walk into the Future, Travel with the Present" className="text-center text-[40px] md:text-5xl lg:text-6xl" />
           <p className="text-center md:tracking-wider mb-4 text-sm md:text-lg lg:text-1xl">
-            Holla! I&apos;m Always, a passionate Designer and Frontend Developer based in Tanzania. With a keen eye for detail and a love for creative problem-solving, I specialize in crafting beautiful and functional digital experiences. Whether it&apos;s designing pixel-perfect interfaces or coding responsive websites and applications, I thrive on turning ideas into reality. My goal is to create visually appealing designs that seamlessly integrate with robust and user-friendly frontend solutions. Let&apos;s create something amazing together!.
+            Holla! I&apos;m Always, a passionate Designer and Frontend Developer. With a keen eye for detail and a love for creative problem-solving, I specialize in crafting beautiful and functional digital experiences. Whether it&apos;s designing pixel-perfect interfaces or coding responsive websites and applications, I thrive on turning ideas into reality. My goal is to create visually appealing designs that seamlessly integrate with robust and user-friendly frontend solutions. Let&apos;s create something amazing together!.
           </p>
         </div>
       </div> */}

@@ -51,7 +51,7 @@ export const Skills = () => {
 
 const faqs = [
   ["What can you help me with?", "Website and app interfaces, UI/UX design in Figma, Illustrator or Adobe XD, graphic design, and computer maintenance and repair."],
-  ["Do you work with people outside Tanzania?", "Yes, I'm flexible with time zones. Send me an email or a WhatsApp message and we'll find a time that works."],
+  ["Do you work with clients in other countries?", "Yes, I'm flexible with time zones. Send me an email or a WhatsApp message and we'll find a time that works."],
   ["What should I send you to get started?", "A few lines about your idea, who it's for and what you want it to do. Examples of sites you like help too."],
   ["Will I see progress while you build?", "Yes. I keep you updated at every step, from the first sketches to the finished code."],
 ];
