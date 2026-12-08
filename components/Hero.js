@@ -138,7 +138,7 @@ const Hero = () => {
 
       <div className="pointer-events-none relative mx-auto flex w-full max-w-6xl flex-1 flex-col justify-end px-5 pb-10 sm:px-8 lg:pb-16">
         <div className="lg:w-1/2">
-          <h1 aria-label="Future is here, only raw codes" className="no-grad font-mono text-[clamp(2.25rem,6.4vw,5.25rem)] font-bold leading-[0.95] tracking-tight">
+          <h1 aria-label="Future is here, only raw codes" className="no-grad text-[clamp(2.75rem,7.6vw,6.25rem)] font-bold leading-[0.9] tracking-tighter">
             {HEADLINE.map((word, w) => (
               <span key={word} aria-hidden className="block overflow-hidden pb-[0.1em]">
                 {[...word].map((letter, i) => (
