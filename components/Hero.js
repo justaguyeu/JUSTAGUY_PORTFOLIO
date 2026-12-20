@@ -16,7 +16,7 @@ extend({ MeshLineGeometry, MeshLineMaterial });
 useGLTF.preload('/you.glb');
 useTexture.preload('/band2.jpg');
 
-// Black at the start of the headline, then Sky blue, then light sky blue at the end.
+// Black at the start of the headline, then emerald green, then light emerald at the end.
 const letterColor = (n) => {
   const t = n / (TOTAL_LETTERS - 1)
   return t < 0.5
@@ -56,7 +56,7 @@ function stepRain(r, delta) {
   const { ctx } = r
   const { x, y, w, h } = RAIN_FRONT
   const colour = document.documentElement.classList.contains('color')
-  const trail = colour ? '#2f8cff' : '#bdbdbd'
+  const trail = colour ? '#10b981' : '#bdbdbd'
   ctx.save()
   ctx.beginPath()
   ctx.rect(x, y, w, h)

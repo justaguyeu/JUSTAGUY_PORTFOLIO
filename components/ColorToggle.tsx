@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import { FaPalette } from "react-icons/fa6";
 
-// Turns the colourful sky-blue look on or off. It works on top of light and dark mode.
+// Turns the white and emerald green look on or off. It works on top of light and dark mode.
 export default function ColorToggle() {
   const [on, setOn] = useState(false);
   useEffect(() => setOn(document.documentElement.classList.contains("color")), []);

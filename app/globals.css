@@ -81,27 +81,27 @@ body {
   }
 }
 
-/* Colour mode: white page, black text, Sky Sports blue accents. Works with light and dark. */
+/* Colour mode: white page, black text, emerald green accents. Works with light and dark. */
 html.color {
   --bg: #ffffff;
   --fg: #0a0d14;
-  --muted: #3d4f73;
-  --line: #d6e2f7;
-  --glow: #c9dcff;
-  --accent: #0a4fd6;
-  --accent2: #2bb3f3;
+  --muted: #35574a;
+  --line: #d3ece1;
+  --glow: #bdf0d6;
+  --accent: #047857;
+  --accent2: #34d399;
   --page: #ffffff;
 }
 
 html.color.dark {
-  --bg: #071a3d;
+  --bg: #06241b;
   --fg: #f4f8ff;
-  --muted: #a9bde3;
-  --line: #1f3d78;
-  --glow: #1d4fb8;
-  --accent: #3f86ff;
-  --accent2: #7dd3fc;
-  --page: #051431;
+  --muted: #a8cdbd;
+  --line: #1d4d3c;
+  --glow: #0f7a58;
+  --accent: #34d399;
+  --accent2: #86efac;
+  --page: #04170f;
 }
 
 html.color ::selection {
@@ -109,7 +109,7 @@ html.color ::selection {
   color: #fff;
 }
 
-/* Solid black blocks and buttons turn Sky blue. */
+/* Solid black blocks and buttons turn emerald green. */
 html.color .bg-\[var\(--fg\)\] {
   background-color: var(--accent);
   color: #fff;
@@ -127,7 +127,7 @@ html.color .hover\:underline:hover {
 
 html.color .rounded-2xl,
 html.color .rounded-3xl {
-  box-shadow: 0 10px 30px -14px rgba(10, 79, 214, 0.3);
+  box-shadow: 0 10px 30px -14px rgba(4, 120, 87, 0.28);
 }
 
 /* Project logos: one colour in light/dark, real colours in colour mode. */
@@ -146,7 +146,7 @@ html.color.dark .logo-mono {
   padding: 0.6rem 1rem;
 }
 
-/* Gradient lettering: black to Sky blue in colour mode, plain text otherwise. */
+/* Gradient lettering: black to emerald green in colour mode, plain text otherwise. */
 .grad-text {
   display: inline-block;
   background-image: linear-gradient(90deg, var(--accent), var(--accent2));
@@ -155,7 +155,7 @@ html.color.dark .logo-mono {
   color: transparent;
 }
 
-/* Colour mode: every heading fades from black to Sky blue. */
+/* Colour mode: every heading fades from black to emerald green. */
 html.color h1:not(.no-grad),
 html.color h2,
 html.color h3 {
@@ -167,7 +167,7 @@ html.color h3 {
   color: transparent;
 }
 
-/* Headings on solid blue blocks stay white. */
+/* Headings on solid green blocks stay white. */
 html.color .bg-\[var\(--fg\)\] :is(h1, h2, h3) {
   background-image: none;
   -webkit-background-clip: border-box;
@@ -249,4 +249,17 @@ html.color .bg-\[var\(--fg\)\] :is(h1, h2, h3) {
   .tool-rail-track {
     animation: none;
   }
+}
+
+/* Dark + colour: mint blocks need dark text for contrast. */
+html.color.dark .bg-\[var\(--fg\)\],
+html.color.dark .text-\[var\(--bg\)\],
+html.color.dark .bg-\[var\(--fg\)\] :is(h1, h2, h3) {
+  color: #03140d;
+}
+html.color.dark ::selection {
+  color: #03140d;
+}
+html.color.dark button[aria-pressed="true"] {
+  color: #03140d;
 }
