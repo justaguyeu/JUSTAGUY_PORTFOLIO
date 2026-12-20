@@ -8,7 +8,6 @@ import Nav from "./Nav";
 export default function PageHero({ lines, intro, children }: { lines: string[]; intro: string[]; children: ReactNode }) {
   return (
     <header className="relative">
-      <div aria-hidden className="absolute right-0 top-0 h-full w-full bg-[radial-gradient(closest-side,var(--glow),transparent)] opacity-60 lg:w-1/2" />
       <Nav />
       <div className="relative mx-auto grid max-w-6xl items-center gap-12 px-5 pb-20 pt-10 sm:px-8 lg:min-h-[75svh] lg:grid-cols-2">
         <div className="min-w-0">
@@ -21,7 +20,7 @@ export default function PageHero({ lines, intro, children }: { lines: string[]; 
                   animate={{ y: 0 }}
                   transition={{ delay: 0.15 + i * 0.2, duration: 0.8, ease: [0.2, 0.8, 0.2, 1] }}
                 >
-                  <span className={i === lines.length - 1 ? "grad-text" : undefined}>{line}</span>
+                  {line}
                 </motion.span>
               </span>
             ))}

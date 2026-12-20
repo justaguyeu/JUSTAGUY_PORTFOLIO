@@ -16,14 +16,6 @@ extend({ MeshLineGeometry, MeshLineMaterial });
 useGLTF.preload('/you.glb');
 useTexture.preload('/band2.jpg');
 
-// Black at the start of the headline, then emerald green, then light emerald at the end.
-const letterColor = (n) => {
-  const t = n / (TOTAL_LETTERS - 1)
-  return t < 0.5
-    ? `color-mix(in srgb, var(--fg) ${100 - t * 200}%, var(--accent) ${t * 200}%)`
-    : `color-mix(in srgb, var(--accent) ${100 - (t - 0.5) * 200}%, var(--accent2) ${(t - 0.5) * 200}%)`
-}
-
 // Number rain on the front of the card. The back of the card keeps its original image.
 const RAIN_SIZE = 1024
 const RAIN_FRONT = { x: 6, y: 6, w: 500, h: 764 }
@@ -119,7 +111,6 @@ const TOTAL_LETTERS = HEADLINE.join('').length
 const Hero = () => {
   return (
     <header className="relative flex min-h-[100svh] flex-col overflow-hidden">
-      <div aria-hidden className="absolute right-0 top-0 h-[60svh] w-full bg-[radial-gradient(closest-side,var(--glow),transparent)] lg:h-full lg:w-1/2" />
       <Nav />
 
       {/* The ID card: drag it around */}
@@ -147,8 +138,7 @@ const Hero = () => {
                   <motion.span
                     key={i}
                     className="inline-block whitespace-pre"
-                    style={{ color: letterColor(HEADLINE.slice(0, w).join('').length + i) }}
-                    initial={{ y: '110%' }}
+                                        initial={{ y: '110%' }}
                     animate={{ y: 0 }}
                     transition={{ delay: 0.2 + w * 0.2 + i * 0.04, duration: 0.7, ease: [0.2, 0.8, 0.2, 1] }}
                   >
