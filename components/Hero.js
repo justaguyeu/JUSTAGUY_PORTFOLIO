@@ -158,9 +158,9 @@ const Hero = () => {
               </span>
             ))}
           </h1>
-          <p className="mt-4 max-w-lg text-base leading-relaxed sm:text-lg">
+          {/* <p className="mt-4 max-w-lg text-base leading-relaxed sm:text-lg">
             I&apos;m a creative designer and frontend developer passionate about transforming ideas into beautiful, modern, and user-friendly digital experiences. I design and build websites and applications that combine clean aesthetics, functionality, and seamless user experiences.
-          </p>
+          </p> */}
           <Link href="/contact" className="pointer-events-auto mt-7 inline-block rounded-full bg-[var(--fg)] px-6 py-3 font-medium text-[var(--bg)] transition-transform hover:scale-105">
             Your idea is here
           </Link>
