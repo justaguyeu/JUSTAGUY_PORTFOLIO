@@ -1,1 +1,19 @@
+# dependencies
 node_modules
+
+# build output
+.next
+out
+build
+
+# secrets and local settings
+.env
+.env*.local
+.sentryclirc
+
+# misc
+.vercel
+*.log
+*.tsbuildinfo
+.DS_Store
+Thumbs.db

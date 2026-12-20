@@ -2,84 +2,251 @@
 @tailwind components;
 @tailwind utilities;
 
-@layer base {
-  :root {
-    --background: 0 0% 100%;
-    --foreground: 240 10% 3.9%;
+:root {
+  --bg: #fff;
+  --fg: #000;
+  --muted: #555;
+  --line: #d4d4d4;
+  --glow: #e8e8e8;
+  --accent: var(--fg);
+  --accent2: var(--fg);
+  --page: var(--bg);
+}
 
-    --card: 0 0% 100%;
-    --card-foreground: 240 10% 3.9%;
+.dark {
+  --bg: #000;
+  --fg: #fff;
+  --muted: #ababab;
+  --line: #2e2e2e;
+  --glow: #8a8a8a;
+}
 
-    --popover: 0 0% 100%;
-    --popover-foreground: 240 10% 3.9%;
+html {
+  --rail: 30px;
+  scroll-behavior: smooth;
+}
 
-    --primary: 240 5.9% 10%;
-    --primary-foreground: 0 0% 98%;
-
-    --secondary: 240 4.8% 95.9%;
-    --secondary-foreground: 240 5.9% 10%;
-
-    --muted: 240 4.8% 95.9%;
-    --muted-foreground: 240 3.8% 46.1%;
-
-    --accent: 240 4.8% 95.9%;
-    --accent-foreground: 240 5.9% 10%;
-
-    --destructive: 0 84.2% 60.2%;
-    --destructive-foreground: 0 0% 98%;
-
-    --border: 240 5.9% 90%;
-    --input: 240 5.9% 90%;
-    --ring: 240 10% 3.9%;
-
-    --radius: 0.5rem;
-  }
-
-  .dark {
-    --background: 240 10% 3.9%;
-    --foreground: 0 0% 98%;
-
-    --card: 240 10% 3.9%;
-    --card-foreground: 0 0% 98%;
-
-    --popover: 240 10% 3.9%;
-    --popover-foreground: 0 0% 98%;
-
-    --primary: 0 0% 98%;
-    --primary-foreground: 240 5.9% 10%;
-
-    --secondary: 240 3.7% 15.9%;
-    --secondary-foreground: 0 0% 98%;
-
-    --muted: 240 3.7% 15.9%;
-    --muted-foreground: 240 5% 64.9%;
-
-    --accent: 240 3.7% 15.9%;
-    --accent-foreground: 0 0% 98%;
-
-    --destructive: 0 62.8% 30.6%;
-    --destructive-foreground: 0 0% 98%;
-
-    --border: 240 3.7% 15.9%;
-    --input: 240 3.7% 15.9%;
-    --ring: 240 4.9% 83.9%;
+@media (min-width: 640px) {
+  html {
+    --rail: 44px;
   }
 }
 
-@layer base {
-  * {
-    @apply border-border !scroll-smooth;
-  }
-  body {
-    @apply bg-background text-foreground;
-  }
-  button {
-    @apply active:outline-none;
+body {
+  padding-left: var(--rail);
+  background: var(--page);
+  background-attachment: fixed;
+  color: var(--fg);
+  font-family: "Space Grotesk Variable", system-ui, sans-serif;
+  transition: background-color 0.3s, color 0.3s;
+}
+
+::selection {
+  background: var(--fg);
+  color: var(--bg);
+}
+
+:focus-visible {
+  outline: 3px solid currentColor;
+  outline-offset: 3px;
+}
+
+.marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee 30s linear infinite;
+}
+
+.marquee:hover {
+  animation-play-state: paused;
+}
+
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
   }
 }
 
-@layer utilities {
-  .heading {
-    @apply font-bold text-4xl md:text-5xl text-center;
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .marquee {
+    animation: none;
+    width: auto;
+    flex-wrap: wrap;
+  }
+  .marquee > [aria-hidden] {
+    display: none;
+  }
+}
+
+/* Colour mode: white page, black text, Sky Sports blue accents. Works with light and dark. */
+html.color {
+  --bg: #ffffff;
+  --fg: #0a0d14;
+  --muted: #3d4f73;
+  --line: #d6e2f7;
+  --glow: #c9dcff;
+  --accent: #0a4fd6;
+  --accent2: #2bb3f3;
+  --page: #ffffff;
+}
+
+html.color.dark {
+  --bg: #071a3d;
+  --fg: #f4f8ff;
+  --muted: #a9bde3;
+  --line: #1f3d78;
+  --glow: #1d4fb8;
+  --accent: #3f86ff;
+  --accent2: #7dd3fc;
+  --page: #051431;
+}
+
+html.color ::selection {
+  background: var(--accent);
+  color: #fff;
+}
+
+/* Solid black blocks and buttons turn Sky blue. */
+html.color .bg-\[var\(--fg\)\] {
+  background-color: var(--accent);
+  color: #fff;
+}
+html.color .text-\[var\(--bg\)\] {
+  color: #fff;
+}
+html.color .border-\[var\(--fg\)\] {
+  border-color: var(--accent);
+}
+html.color a:hover,
+html.color .hover\:underline:hover {
+  color: var(--accent);
+}
+
+html.color .rounded-2xl,
+html.color .rounded-3xl {
+  box-shadow: 0 10px 30px -14px rgba(10, 79, 214, 0.3);
+}
+
+/* Project logos: one colour in light/dark, real colours in colour mode. */
+.logo-mono {
+  filter: brightness(0);
+}
+.dark .logo-mono {
+  filter: brightness(0) invert(1);
+}
+html.color .logo-mono {
+  filter: none;
+}
+html.color.dark .logo-mono {
+  background: #fff;
+  border-radius: 1rem;
+  padding: 0.6rem 1rem;
+}
+
+/* Gradient lettering: black to Sky blue in colour mode, plain text otherwise. */
+.grad-text {
+  display: inline-block;
+  background-image: linear-gradient(90deg, var(--accent), var(--accent2));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Colour mode: every heading fades from black to Sky blue. */
+html.color h1:not(.no-grad),
+html.color h2,
+html.color h3 {
+  width: fit-content;
+  max-width: 100%;
+  background-image: linear-gradient(90deg, var(--fg) 0%, var(--accent) 55%, var(--accent2) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Headings on solid blue blocks stay white. */
+html.color .bg-\[var\(--fg\)\] :is(h1, h2, h3) {
+  background-image: none;
+  -webkit-background-clip: border-box;
+  background-clip: border-box;
+  color: #fff;
+}
+
+/* Home page logo strip: slides left to right while each logo bobs up and down in a wave. */
+.logo-wave {
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+}
+.logo-wave-track {
+  display: flex;
+  width: max-content;
+  animation: logo-slide 45s linear infinite;
+}
+.logo-wave:hover .logo-wave-track {
+  animation-play-state: paused;
+}
+.wave-item {
+  animation: logo-wave 3.2s ease-in-out infinite;
+  animation-delay: calc(var(--i) * -0.45s);
+}
+@keyframes logo-slide {
+  from {
+    transform: translateX(-50%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+@keyframes logo-wave {
+  0%,
+  100% {
+    transform: translateY(-16px);
+  }
+  50% {
+    transform: translateY(16px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .logo-wave-track,
+  .wave-item {
+    animation: none;
+  }
+  .logo-wave-track {
+    flex-wrap: wrap;
+    width: auto;
+    justify-content: center;
+  }
+  .logo-wave-track > [aria-hidden] {
+    display: none;
+  }
+}
+
+/* Left rail of tools: text runs top to bottom, the whole list slides downward. */
+.tool-rail {
+  width: var(--rail);
+}
+.tool-rail-track {
+  width: 100%;
+  animation: rail-fall 40s linear infinite;
+}
+.tool-rail-item {
+  writing-mode: vertical-rl;
+  white-space: nowrap;
+  line-height: 1;
+}
+@keyframes rail-fall {
+  from {
+    transform: translateY(-50%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tool-rail-track {
+    animation: none;
   }
 }

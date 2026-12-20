@@ -1,13 +1,14 @@
-import { FaArrowDownLong } from "react-icons/fa6";
-import MagicButton from "./MagicButton";
-import { Spotlight } from "./ui/Spotlight";
-import { TextGenerateEffect } from "./ui/TextGenerateEffect";
+'use client';
+
 import * as THREE from 'three';
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { Canvas, extend, useThree, useFrame } from '@react-three/fiber';
 import { useGLTF, useTexture, Environment, Lightformer } from '@react-three/drei';
 import { BallCollider, CuboidCollider, Physics, RigidBody, useRopeJoint, useSphericalJoint } from '@react-three/rapier';
 import { MeshLineGeometry, MeshLineMaterial } from 'meshline';
+import { motion } from 'framer-motion';
+import Link from 'next/link';
+import Nav from './Nav';
 
 // Extend Canvas with MeshLineGeometry and MeshLineMaterial
 extend({ MeshLineGeometry, MeshLineMaterial });
@@ -15,63 +16,157 @@ extend({ MeshLineGeometry, MeshLineMaterial });
 useGLTF.preload('/you.glb');
 useTexture.preload('/band2.jpg');
 
+// Black at the start of the headline, then Sky blue, then light sky blue at the end.
+const letterColor = (n) => {
+  const t = n / (TOTAL_LETTERS - 1)
+  return t < 0.5
+    ? `color-mix(in srgb, var(--fg) ${100 - t * 200}%, var(--accent) ${t * 200}%)`
+    : `color-mix(in srgb, var(--accent) ${100 - (t - 0.5) * 200}%, var(--accent2) ${(t - 0.5) * 200}%)`
+}
+
+// Number rain on the front of the card. The back of the card keeps its original image.
+const RAIN_SIZE = 1024
+const RAIN_FRONT = { x: 6, y: 6, w: 500, h: 764 }
+const CELL = 24
+
+function makeRain(baseMap) {
+  const canvas = document.createElement('canvas')
+  canvas.width = canvas.height = RAIN_SIZE
+  const ctx = canvas.getContext('2d')
+  ctx.fillStyle = '#000'
+  ctx.fillRect(0, 0, RAIN_SIZE, RAIN_SIZE)
+  if (baseMap && baseMap.image) ctx.drawImage(baseMap.image, 0, 0, RAIN_SIZE, RAIN_SIZE)
+  const { x, y, w, h } = RAIN_FRONT
+  ctx.fillStyle = '#000'
+  ctx.fillRect(0, 0, x + w + 6, y + h + 6)
+  const cols = Math.floor(w / CELL)
+  const rows = Math.floor(h / CELL)
+  const drops = Array.from({ length: cols }, () => ({ row: -Math.random() * rows * 0.6, speed: 0.5 + Math.random() * 0.9, last: '0' }))
+  const texture = new THREE.CanvasTexture(canvas)
+  texture.flipY = false
+  texture.colorSpace = baseMap ? baseMap.colorSpace : THREE.SRGBColorSpace
+  texture.anisotropy = 16
+  return { canvas, ctx, drops, cols, rows, texture, acc: 0 }
+}
+
+function stepRain(r, delta) {
+  r.acc += delta
+  if (r.acc < 1 / 24) return
+  r.acc = 0
+  const { ctx } = r
+  const { x, y, w, h } = RAIN_FRONT
+  const colour = document.documentElement.classList.contains('color')
+  const trail = colour ? '#2f8cff' : '#bdbdbd'
+  ctx.save()
+  ctx.beginPath()
+  ctx.rect(x, y, w, h)
+  ctx.clip()
+  ctx.fillStyle = 'rgba(0,0,0,0.09)'
+  ctx.fillRect(x, y, w, h)
+  ctx.font = `bold ${CELL - 4}px monospace`
+  ctx.textAlign = 'center'
+  ctx.textBaseline = 'top'
+  r.drops.forEach((d, i) => {
+    const px = x + i * CELL + CELL / 2
+    const prev = Math.floor(d.row)
+    if (prev >= 0 && prev < r.rows) {
+      ctx.fillStyle = trail
+      ctx.fillText(d.last, px, y + prev * CELL)
+    }
+    d.row += d.speed
+    const row = Math.floor(d.row)
+    if (row >= 0 && row < r.rows) {
+      d.last = String(Math.floor(Math.random() * 10))
+      ctx.fillStyle = '#ffffff'
+      ctx.fillText(d.last, px, y + row * CELL)
+    }
+    if (d.row > r.rows + Math.random() * 8) {
+      d.row = -Math.random() * 4
+      d.speed = 0.5 + Math.random() * 0.9
+    }
+  })
+  ctx.restore()
+  r.texture.needsUpdate = true
+}
+
+// One headline letter. It flickers through raw code characters, then settles on the real letter.
+const CODE = '{}[]()<>/\\;:=+-*&|!?#$%0123456789'
+function CodeLetter({ char, delay }) {
+  const [shown, setShown] = useState(char)
+  useEffect(() => {
+    if (char === ' ' || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    const start = performance.now() + delay * 1000
+    const end = start + 900
+    const id = setInterval(() => {
+      const now = performance.now()
+      if (now < start) return setShown(CODE[Math.floor(Math.random() * CODE.length)])
+      if (now >= end) {
+        setShown(char)
+        clearInterval(id)
+        return
+      }
+      setShown(CODE[Math.floor(Math.random() * CODE.length)])
+    }, 50)
+    return () => clearInterval(id)
+  }, [char, delay])
+  return shown
+}
+
+const SENTENCE = "AI didn't make the fundamentals less important."
+const HEADLINE = ["AI didn't", 'make the', 'fundamentals', 'less', 'important.']
+const TOTAL_LETTERS = HEADLINE.join('').length
+
 const Hero = () => {
   return (
-    <div className="">
-      <div>
-        <Spotlight className="-top-90 -left-10 md:-left-32 md:-top-20 h-screen" fill="white" />
-        <Spotlight className="h-[1000vh] w-[50vw] top-10 left-full" fill="purple" />
-        <Spotlight className="left-80 top-28 h-[80vh] w-[50vw]" fill="blue" />
+    <header className="relative flex min-h-[100svh] flex-col overflow-hidden">
+      <div aria-hidden className="absolute right-0 top-0 h-[60svh] w-full bg-[radial-gradient(closest-side,var(--glow),transparent)] lg:h-full lg:w-1/2" />
+      <Nav />
+
+      {/* The ID card: drag it around */}
+      <div className="h-[52svh] w-full lg:absolute lg:bottom-0 lg:right-0 lg:top-20 lg:h-auto lg:w-1/2">
+        <Canvas camera={{ position: [0, 0, 13], fov: 25 }} style={{ touchAction: 'pan-y' }}>
+          <ambientLight intensity={Math.PI} />
+          <Physics interpolate gravity={[0, -40, 0]} timeStep={1 / 60}>
+            <Band />
+          </Physics>
+          <Environment blur={0.75}>
+            <Lightformer intensity={2} color="white" position={[0, -1, 5]} rotation={[0, 0, Math.PI / 3]} scale={[100, 0.1, 1]} />
+            <Lightformer intensity={3} color="white" position={[-1, -1, 1]} rotation={[0, 0, Math.PI / 3]} scale={[100, 0.1, 1]} />
+            <Lightformer intensity={3} color="white" position={[1, 1, 1]} rotation={[0, 0, Math.PI / 3]} scale={[100, 0.1, 1]} />
+            <Lightformer intensity={10} color="white" position={[-10, 0, 14]} rotation={[0, Math.PI / 2, Math.PI / 3]} scale={[100, 10, 1]} />
+          </Environment>
+        </Canvas>
       </div>
-      <div className="h-screen dark:bg-black bg-white dark:bg-grid-white/[0.03] bg-grid-black-100/[0.2] absolute top-0 left-0 flex items-center justify-center">
-        <div className="absolute pointer-events-none inset-0 flex items-center justify-center dark:bg-black bg-white [mask-image:radial-gradient(ellipse_at_center,transparent_20%,black)]" />
-      </div>
-      <style>{`
-        .canvas-container {
-          position: relative;
-          width: 3000px;
-          height: 800px;
-        }
-        canvas {
-          position: absolute;
-          top: 0;
-          left: 0;
-          width: 100%;
-          height: 100%;
-        }
-      `}</style>
-      <div className="flex flex-row items-center justify-center z-10">
-        <div className="canvas-container">
-          <Canvas camera={{ position: [0, 0, 13], fov: 25 }} style={{ background: 'transparent' }}>
-            <ambientLight intensity={Math.PI} />
-            <Physics interpolate gravity={[0, -40, 0]} timeStep={1 / 60}>
-              <Band />
-            </Physics>
-            <Environment background blur={0.75}>
-              <color attach="background" args={['black']} />
-              <Lightformer intensity={2} color="white" position={[0, -1, 5]} rotation={[0, 0, Math.PI / 3]} scale={[100, 0.1, 1]} />
-              <Lightformer intensity={3} color="white" position={[-1, -1, 1]} rotation={[0, 0, Math.PI / 3]} scale={[100, 0.1, 1]} />
-              <Lightformer intensity={3} color="white" position={[1, 1, 1]} rotation={[0, 0, Math.PI / 3]} scale={[100, 0.1, 1]} />
-              <Lightformer intensity={10} color="white" position={[-10, 0, 14]} rotation={[0, Math.PI / 2, Math.PI / 3]} scale={[100, 10, 1]} />
-            </Environment>
-          </Canvas>
-        </div>
-        <a href="#main">
-          <MagicButton title="Holla" icon={<FaArrowDownLong />} position="right" />
-        </a>
-      </div>
-      <div className="flex justify-center my-10 z-10" id="main">
-        <div className="max-w-[89vw] md:max-w-2xl lg:max-w-[60vw] flex flex-col items-center justify-center">
-          <p className="uppercase tracking-widest text-xs text-center text-blue-100 max-w-80">
-            JustAGuy
-          </p>
-          <TextGenerateEffect words="Walk into the Future, Travel with the Present" className="text-center text-[40px] md:text-5xl lg:text-6xl" />
-          <p className="text-center md:tracking-wider mb-4 text-sm md:text-lg lg:text-1xl">
-            Holla! I&apos;m Always, a passionate Designer and Frontend Developer based in Tanzania. With a keen eye for detail and a love for creative problem-solving, I specialize in crafting beautiful and functional digital experiences. Whether it&apos;s designing pixel-perfect interfaces or coding responsive websites and applications, I thrive on turning ideas into reality. My goal is to create visually appealing designs that seamlessly integrate with robust and user-friendly frontend solutions. Let&apos;s create something amazing together!.
-          </p>
+
+      <div className="pointer-events-none relative mx-auto flex w-full max-w-6xl flex-1 flex-col justify-end px-5 pb-10 sm:px-8 lg:pb-16">
+        <div className="lg:w-1/2">
+          <h1 aria-label={SENTENCE} className="no-grad text-[clamp(2rem,5.6vw,4.75rem)] font-bold leading-[0.9] tracking-tighter">
+            {HEADLINE.map((word, w) => (
+              <span key={word} aria-hidden className="block overflow-hidden pb-[0.1em]">
+                {[...word].map((letter, i) => (
+                  <motion.span
+                    key={i}
+                    className="inline-block whitespace-pre"
+                    style={{ color: letterColor(HEADLINE.slice(0, w).join('').length + i) }}
+                    initial={{ y: '110%' }}
+                    animate={{ y: 0 }}
+                    transition={{ delay: 0.2 + w * 0.2 + i * 0.04, duration: 0.7, ease: [0.2, 0.8, 0.2, 1] }}
+                  >
+                    <CodeLetter char={letter} delay={0.2 + w * 0.2 + i * 0.04} />
+                  </motion.span>
+                ))}
+              </span>
+            ))}
+          </h1>
+          {/* <p className="mt-4 max-w-lg text-base leading-relaxed sm:text-lg">
+            I&apos;m a creative designer and frontend developer passionate about transforming ideas into beautiful, modern, and user-friendly digital experiences. I design and build websites and applications that combine clean aesthetics, functionality, and seamless user experiences.
+          </p> */}
+          <Link href="/contact" className="pointer-events-auto mt-7 inline-block rounded-full bg-[var(--fg)] px-6 py-3 font-medium text-[var(--bg)] transition-transform hover:scale-105">
+            Your idea is here
+          </Link>
         </div>
       </div>
-    </div>
+    </header>
   );
 };
 
@@ -81,6 +176,7 @@ function Band({ maxSpeed = 50, minSpeed = 10 }) {
   const segmentProps = { type: 'dynamic', canSleep: true, colliders: false, angularDamping: 2, linearDamping: 2 }
   const { nodes, materials } = useGLTF('/you.glb')
   const texture = useTexture('/band2.jpg')
+  const rain = useMemo(() => makeRain(materials.base.map), [materials])
   const { width, height } = useThree((state) => state.size)
   const [curve] = useState(() => new THREE.CatmullRomCurve3([new THREE.Vector3(), new THREE.Vector3(), new THREE.Vector3(), new THREE.Vector3()]))
   const [dragged, drag] = useState(false)
@@ -99,6 +195,7 @@ function Band({ maxSpeed = 50, minSpeed = 10 }) {
   }, [hovered, dragged])
 
   useFrame((state, delta) => {
+    stepRain(rain, delta)
     if (dragged) {
       vec.set(state.pointer.x, state.pointer.y, 0.5).unproject(state.camera)
       dir.copy(vec).sub(state.camera.position).normalize()
@@ -152,14 +249,14 @@ function Band({ maxSpeed = 50, minSpeed = 10 }) {
             onPointerUp={(e) => (e.target.releasePointerCapture(e.pointerId), drag(false))}
             onPointerDown={(e) => (e.target.setPointerCapture(e.pointerId), drag(new THREE.Vector3().copy(e.point).sub(vec.copy(card.current.translation()))))}>
             <mesh geometry={nodes.card.geometry}>
-              <meshPhysicalMaterial map={materials.base.map} map-anisotropy={16} clearcoat={1} clearcoatRoughness={0.15} roughness={0.3} metalness={0.5} />
+              <meshPhysicalMaterial map={rain.texture} clearcoat={1} clearcoatRoughness={0.15} roughness={0.3} metalness={0.5} />
             </mesh>
             <mesh geometry={nodes.clip.geometry} material={materials.metal} material-roughness={0.3} />
             <mesh geometry={nodes.clamp.geometry} material={materials.metal} />
           </group>
         </RigidBody>
       </group>
-      <mesh ref={band}>
+      <mesh ref={band} frustumCulled={false}>
         <meshLineGeometry />
         <meshLineMaterial color="white" depthTest={false} resolution={[width, height]} useMap map={texture} repeat={[-3, 1]} lineWidth={1} />
       </mesh>
