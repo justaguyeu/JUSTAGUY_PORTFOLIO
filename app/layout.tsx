@@ -26,7 +26,7 @@ export default function RootLayout({
       <head>
         <script
           dangerouslySetInnerHTML={{
-            __html: `try{if(localStorage.getItem("color-mode")!=="off")document.documentElement.classList.add("color")}catch(e){document.documentElement.classList.add("color")}`,
+            __html: `document.documentElement.classList.add("color")`,
           }}
         />
       </head>

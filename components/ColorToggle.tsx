@@ -11,9 +11,6 @@ export default function ColorToggle() {
   const toggle = () => {
     const next = !on;
     document.documentElement.classList.toggle("color", next);
-    try {
-      localStorage.setItem("color-mode", next ? "on" : "off");
-    } catch {}
     setOn(next);
   };
 
