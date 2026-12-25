@@ -5,7 +5,7 @@ import Link from "next/link";
 import { motion, useScroll } from "framer-motion";
 
 import ProjectCover from "./ProjectCover";
-import { companies, projects, socialMedia, testimonials, workExperience } from "@/data";
+import { projects, socialMedia, testimonials, workExperience } from "@/data";
 
 const wrap = "mx-auto max-w-6xl px-5 sm:px-8";
 const title = "text-4xl sm:text-6xl font-bold tracking-tight leading-none";
@@ -197,13 +197,10 @@ export const Testimonials = () => (
           </figure>
         ))}
       </div>
-      <div className="mt-8 flex flex-wrap gap-8">
-        {companies.map((c) => (
-          <div key={c.id} className="flex items-center gap-2 rounded-full border border-[var(--line)] bg-black px-5 py-3 grayscale">
-            <img src={c.img} alt="" className="h-6" />
-            <img src={c.nameImg} alt={c.name} className="h-5" />
-          </div>
-        ))}
+      <div className="mt-16 flex flex-col items-center gap-4 text-center">
+        <p className="text-[var(--muted)]">Powered by</p>
+        <img src="/logos/powered-by.svg" alt="Powered by logo" loading="lazy" className="h-20 w-auto dark:hidden sm:h-24" />
+        <img src="/logos/powered-by-dark.svg" alt="Powered by logo" loading="lazy" className="hidden h-20 w-auto dark:block sm:h-24" />
       </div>
     </div>
   </section>
